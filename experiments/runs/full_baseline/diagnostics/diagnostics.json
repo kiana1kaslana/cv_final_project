@@ -1,0 +1,127 @@
+{
+  "checkpoint_sha256": "2c72259eb3d721cfd08cd0eeab4219301b115d98880d45e2eeaa7769f179eeaa",
+  "samples": 6020,
+  "split": "synthetic_validation",
+  "official_kaggle_score": false,
+  "global_metrics": {
+    "miou": 0.943535929439153,
+    "macro_dice": 0.9706952815181329,
+    "pixel_accuracy": 0.9633956171826206,
+    "per_class": {
+      "other": {
+        "iou": 0.9197230609784854,
+        "dice": 0.9581830626233154,
+        "support_pixels": 649523733
+      },
+      "buildings": {
+        "iou": 0.9657924828152038,
+        "dice": 0.9825986122727421,
+        "support_pixels": 431370517
+      },
+      "water": {
+        "iou": 0.9806754719968208,
+        "dice": 0.9902434657891244,
+        "support_pixels": 24546675
+      },
+      "trees": {
+        "iou": 0.9079527019661018,
+        "dice": 0.9517559853873497,
+        "support_pixels": 472333963
+      }
+    },
+    "confusion_matrix": [
+      [
+        615139817,
+        5353192,
+        145208,
+        28885516
+      ],
+      [
+        5740000,
+        423553639,
+        4686,
+        2072192
+      ],
+      [
+        170482,
+        5093,
+        24282270,
+        88830
+      ],
+      [
+        13397353,
+        1826733,
+        64191,
+        457045686
+      ]
+    ],
+    "absent_class_policy": "exclude only when both prediction and truth are absent"
+  },
+  "selected_panels": [
+    {
+      "selection": "fixed_first",
+      "index": 0,
+      "id": "512-1/0000000004-1",
+      "macro_dice": 0.9582863356933219,
+      "miou": 0.9208143191818491,
+      "pixel_accuracy": 0.9468612670898438,
+      "other_dice": 0.9340898005288425,
+      "other_pixels": 98747,
+      "buildings_dice": 0.9711071938218753,
+      "buildings_pixels": 59858,
+      "water_dice": 0.9885960148711308,
+      "water_pixels": 12026,
+      "trees_dice": 0.939352333551439,
+      "trees_pixels": 91513
+    },
+    {
+      "selection": "worst_macro_dice",
+      "index": 1430,
+      "id": "512-1/0000007105-1",
+      "macro_dice": 0.7105965689531362,
+      "miou": 0.6756437752498059,
+      "pixel_accuracy": 0.9437599182128906,
+      "other_dice": 0.9236112274354121,
+      "other_pixels": 91452,
+      "buildings_dice": 0.9726054012045852,
+      "buildings_pixels": 56804,
+      "water_dice": 0.0,
+      "water_pixels": 0,
+      "trees_dice": 0.9461696471725471,
+      "trees_pixels": 113888
+    },
+    {
+      "selection": "worst_pixel_accuracy",
+      "index": 5838,
+      "id": "512-3/0000009167-1",
+      "macro_dice": 0.711301229851029,
+      "miou": 0.677987580868799,
+      "pixel_accuracy": 0.9041519165039062,
+      "other_dice": 0.8994791413133427,
+      "other_pixels": 133119,
+      "buildings_dice": 0.9820207809673236,
+      "buildings_pixels": 31385,
+      "water_dice": 0.0,
+      "water_pixels": 0,
+      "trees_dice": 0.9637049971234495,
+      "trees_pixels": 97640
+    },
+    {
+      "selection": "worst_water_with_1pct_support",
+      "index": 2265,
+      "id": "512-2/0000021321-1",
+      "macro_dice": 0.9541237223025608,
+      "miou": 0.9125311980309849,
+      "pixel_accuracy": 0.9527549743652344,
+      "other_dice": 0.942572710916029,
+      "other_pixels": 102203,
+      "buildings_dice": 0.9742415460773228,
+      "buildings_pixels": 52905,
+      "water_dice": 0.94740522451426,
+      "water_pixels": 10455,
+      "trees_dice": 0.9522754077026313,
+      "trees_pixels": 96581
+    }
+  ],
+  "selection_note": "One fixed first sample and explicitly worst-scoring diagnostic cases; no test images used."
+}

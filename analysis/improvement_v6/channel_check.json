@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "options": "baseline",
+    "channels": 0.48167,
+    "lakes": 0.95407,
+    "val_pixels": 0
+  },
+  "candidates": [
+    {
+      "options": [
+        4,
+        3000
+      ],
+      "channels": 0.60336,
+      "lakes": 0.94937,
+      "val_pixels": 0
+    }
+  ],
+  "selected": {
+    "options": [
+      4,
+      3000
+    ],
+    "channels": 0.60336,
+    "lakes": 0.94937,
+    "val_pixels": 0
+  },
+  "hashes": {
+    "channel_probe.py": "a6e9d6562d9a833c83539216b9e2a39409fa4b2237c4306e08b60e7d77a4f88f",
+    "segmentation/channels.py": "866b772b9ab11dd790151e67e231fe854dc19cf6a4e81e92b9e87ea63086dc93"
+  }
+}

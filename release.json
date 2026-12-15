@@ -1,0 +1,75 @@
+{
+  "tag": "v1.0.0",
+  "files": {
+    "full_baseline-best.pt": {
+      "path": "runs/full_baseline/best.pt",
+      "bytes": 94272375,
+      "sha256": "2c72259eb3d721cfd08cd0eeab4219301b115d98880d45e2eeaa7769f179eeaa"
+    },
+    "full_baseline-last.pt": {
+      "path": "runs/full_baseline/last.pt",
+      "bytes": 94272375,
+      "sha256": "5e82a47e16c363433e7d83304548fd84d770980b314cc2df8fc8c1260e30c45c"
+    },
+    "full_boundary-best.pt": {
+      "path": "runs/full_boundary/best.pt",
+      "bytes": 94274895,
+      "sha256": "7e230276571462315e1c77e75eb77c07ad7a5ac31d536360ad27359d413f055b"
+    },
+    "full_boundary-last.pt": {
+      "path": "runs/full_boundary/last.pt",
+      "bytes": 94274895,
+      "sha256": "bf528b611eeee8ff290bca53cfceebdb5d849ecac8236b7c106ad25f00e3f159"
+    },
+    "full_combined-best.pt": {
+      "path": "runs/full_combined/best.pt",
+      "bytes": 125757707,
+      "sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7"
+    },
+    "full_combined-last.pt": {
+      "path": "runs/full_combined/last.pt",
+      "bytes": 125757707,
+      "sha256": "b8e82d4a8e38e795b2ea720ced12975ad55bf3c625c6af2124ab63ec22963f05"
+    },
+    "full_context-best.pt": {
+      "path": "runs/full_context/best.pt",
+      "bytes": 125755187,
+      "sha256": "66c20c85dd7103241387d79a0d2c9353e574c321332f17633fccf8b2b3c61df2"
+    },
+    "full_context-last.pt": {
+      "path": "runs/full_context/last.pt",
+      "bytes": 125755187,
+      "sha256": "12e0daa42eed387c855aa8ba66e50bbe35541e17dc9224ee420b57d89d0fc0e0"
+    },
+    "v2_robust_aug-best.pt": {
+      "path": "runs/v2_robust_aug/best.pt",
+      "bytes": 125758411,
+      "sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+    },
+    "v2_robust_aug-last.pt": {
+      "path": "runs/v2_robust_aug/last.pt",
+      "bytes": 125758411,
+      "sha256": "6185ee6e2e149276283f2a0d1b631b2ea48a8b817eab1f17992cfe86e22451eb"
+    },
+    "v2_robust_mixstyle-best.pt": {
+      "path": "runs/v2_robust_mixstyle/best.pt",
+      "bytes": 125758411,
+      "sha256": "45229135861784b6c5eed9cd2866e1a3db7e75d5113876d2ac922694db82ba36"
+    },
+    "v2_robust_mixstyle-last.pt": {
+      "path": "runs/v2_robust_mixstyle/last.pt",
+      "bytes": 125758411,
+      "sha256": "eb69665fa06a3f4900dd18b6d563c717d8fa3f6f4ad32e3db08de214a23940e7"
+    },
+    "03_training_logs.zip": {
+      "path": "03_training_logs.zip",
+      "bytes": 45235160,
+      "sha256": "07989a9cd31191b0e2d8ce34eb3ea4d4f402606e5ef247db826a0a315dc3decc"
+    },
+    "06_official_evaluation.zip": {
+      "path": "06_official_evaluation.zip",
+      "bytes": 121393570,
+      "sha256": "2c4b2f303f2533823ead953f6136dfd326862cb185c01154955b4db8457857ad"
+    }
+  }
+}

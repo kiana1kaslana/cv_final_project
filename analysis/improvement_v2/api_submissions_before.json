@@ -1,0 +1,42 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-11T13:58:38.233017+00:00",
+  "submissions": [
+    {
+      "ref": 59704024,
+      "file_name": "submission_kaggle.csv",
+      "date": "2026-12-11T13:23:55.947000",
+      "description": "Course evaluation: scratch U-Net with context + boundary heads; course SyntheWorld data only. Frozen combined epoch 39; FP32 tile 512/overlap 128; no TTA. Fortran RLE per Evaluation. Identical masks to prior unscored uploads; absent classes use one space as in official reference script.",
+      "error_description": "",
+      "public_score": "0.24786",
+      "private_score": "0.24979",
+      "status": "COMPLETE",
+      "url": "/submissions/59704024/59704024.raw",
+      "bytes": 142364141
+    },
+    {
+      "ref": 59703873,
+      "file_name": "submission.csv",
+      "date": "2026-12-11T13:19:05.030000",
+      "description": "Course evaluation: scratch U-Net, context + boundary heads; course SyntheWorld data only. Combined epoch 39 selected before test access. FP32, tile 512, overlap 128, no TTA; Fortran RLE per Evaluation. Same predictions as failed gzip upload; original CSV.",
+      "error_description": "Submission contains null values",
+      "public_score": "",
+      "private_score": "",
+      "status": "ERROR",
+      "url": "/submissions/59703873/59703873.raw",
+      "bytes": 142363662
+    },
+    {
+      "ref": 59703526,
+      "file_name": "submission.csv.gz",
+      "date": "2026-12-11T13:09:12.627000",
+      "description": "Course evaluation: scratch U-Net with context and boundary heads, trained on course-provided SyntheWorld 4-class data. Combined epoch 39, selected before test access. FP32; tile 512, overlap 128; no TTA. Original dimensions, Fortran-order RLE per Evaluation page.",
+      "error_description": "No .csv or .parquet found after extracting the submission archive",
+      "public_score": "",
+      "private_score": "",
+      "status": "ERROR",
+      "url": "/submissions/59703526/59703526.raw",
+      "bytes": 56621008
+    }
+  ]
+}

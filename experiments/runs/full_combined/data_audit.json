@@ -1,0 +1,42 @@
+{
+  "splits": {
+    "train": {
+      "samples": 24080,
+      "class_pixels": [
+        2595717476,
+        1738735077,
+        95442681,
+        1881157782
+      ],
+      "ignored_pixels": 1374504,
+      "shapes": [
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "validation": {
+      "samples": 6020,
+      "class_pixels": [
+        649523733,
+        431370517,
+        24546675,
+        472333963
+      ],
+      "ignored_pixels": 331992,
+      "shapes": [
+        [
+          512,
+          512
+        ]
+      ]
+    }
+  },
+  "manifest_hashes": {
+    "train": "0f0d06ab9c00f3bd7268206af76773f3e32c7275c5769e4a67aa343271c8577c",
+    "validation": "1bcca2704d0a02096cbc84c3689e56dabde46435b73d57e08b6d70bd32fbf709"
+  },
+  "exact_rgb_overlap": 0,
+  "limitation": "Exact hashes cannot exclude nearby or similar scenes across splits."
+}

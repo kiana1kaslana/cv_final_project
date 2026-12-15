@@ -1,0 +1,10 @@
+{
+  "variant": "combined",
+  "largest_confusion_pair": [
+    "other",
+    "trees"
+  ],
+  "pair_error_pixels": 41453805,
+  "all_error_pixels": 56225481,
+  "fraction_of_errors": 0.7372779078581827
+}

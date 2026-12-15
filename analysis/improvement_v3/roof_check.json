@@ -1,0 +1,97 @@
+{
+  "approximate_only": true,
+  "subset": "check",
+  "image_count": 28,
+  "annotated_positive_count": 4,
+  "indices": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    20,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    51,
+    57,
+    66,
+    69,
+    72,
+    75,
+    81,
+    84,
+    90,
+    93,
+    95,
+    96,
+    99
+  ],
+  "annotation_sha256": "c2bdf5cedd8b09c92241b94cea19e5c08eae22d86ac958c0c4daf8843a8078c4",
+  "baseline": {
+    "dice": 0.16254977733131334,
+    "counts": [
+      49677,
+      551057,
+      60165
+    ]
+  },
+  "selected": {
+    "dice": 0.5290765861607282,
+    "counts": [
+      25488,
+      36184,
+      60165
+    ],
+    "group": [
+      0,
+      1
+    ],
+    "views": [
+      "aug_512_rgb",
+      "aug_320_rgb"
+    ],
+    "gate": [
+      0.9,
+      0.99,
+      100,
+      0.25
+    ],
+    "min_leave_one_out_dice": 0.5139402591222719,
+    "criterion": 0.5215084226415001
+  },
+  "candidates": [
+    {
+      "dice": 0.5290765861607282,
+      "counts": [
+        25488,
+        36184,
+        60165
+      ],
+      "group": [
+        0,
+        1
+      ],
+      "views": [
+        "aug_512_rgb",
+        "aug_320_rgb"
+      ],
+      "gate": [
+        0.9,
+        0.99,
+        100,
+        0.25
+      ],
+      "min_leave_one_out_dice": 0.5139402591222719,
+      "criterion": 0.5215084226415001
+    }
+  ],
+  "official_test_data_used": false,
+  "weights_updated": false
+}

@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "tree": [
+      26,
+      0
+    ],
+    "roof": [
+      0.85,
+      7
+    ]
+  },
+  "trees": [
+    {
+      "gate": [
+        0,
+        0
+      ],
+      "dice": 0.86747,
+      "tp": 36,
+      "fp": 5,
+      "fn": 6,
+      "n": 85
+    },
+    {
+      "gate": [
+        26,
+        0
+      ],
+      "dice": 0.86747,
+      "tp": 36,
+      "fp": 5,
+      "fn": 6,
+      "n": 85
+    }
+  ],
+  "buildings": [
+    {
+      "gate": [
+        0.9,
+        0
+      ],
+      "dice": 0.5290765861607282,
+      "counts": [
+        25488,
+        36184,
+        60165
+      ]
+    },
+    {
+      "gate": [
+        0.85,
+        7
+      ],
+      "dice": 0.5797986142461774,
+      "counts": [
+        29539,
+        41729,
+        60165
+      ]
+    }
+  ],
+  "caution": "Exploratory reuse of previously inspected VAL proxies. Not a new blind evaluation.",
+  "sources": {
+    "choose_outline.py": "07b59e0442dcacd8613142ba8eac6ec8235306427997b8c90278ba24bce60c8b",
+    "segmentation/outline.py": "ef09bc4e3ae3787e1c4a2e55c4850ceb3db413040ca110f40ee99df8133938a3"
+  }
+}

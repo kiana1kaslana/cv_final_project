@@ -1,0 +1,18 @@
+{
+  "command": "python -m pytest -q",
+  "result": "31 passed in 20.15s",
+  "passed": 31,
+  "failed": 0,
+  "run_date_local": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "environment": "Local Windows / Anaconda Python 3.12; CPU tests",
+  "record_basis": "Observed test-process output in this chat",
+  "test_source_sha256": {
+    "tests/test_bootstrap.py": "61176ddc1aebd91f2143d77ec3b20ac31d3f7373e2b7eb55ec8c4fe3cb669a46",
+    "tests/test_core.py": "a52498cfaa45ca6f853bad37233826017617b69d11f0b6f2746349cb961c0295",
+    "tests/test_data.py": "f01adc0ff884a9e5cb1e8eacbddfec871f827bd7632140871296be50e2a5022a",
+    "tests/test_diagnostics.py": "3b6fee2b7b580158244d0da5ff8581b637ee0154f31a541ea4473efb3b839823",
+    "tests/test_metadata.py": "e18349c2a52ee00290c2fc93c991ce3b928e81dcb34e5588785a0c45239c1abb",
+    "tests/test_submission.py": "4c57c4b0a96673c119877f50a39bafb557d5e5860df38dd259aebfdb8db3a491"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "repo": "emiliiia/SyntheWorld-Ground-Cover-4Class",
+  "revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+  "verified_shards": {
+    "data/train-00000-of-00024.zip": "a5fc87c24fc9dbc3d3db62e2665a43daae92fe3ece3dd97612eb8870d4b1ba3a",
+    "data/train-00001-of-00024.zip": "ae8d279a65d396ff1905d4941408c2fe9d021331ac677ed077fd697243599789",
+    "data/train-00002-of-00024.zip": "a361e710aa59a895c5a91b24b6fa2e4637401b07457ac57c9ce58eeb47a2d6a9",
+    "data/train-00003-of-00024.zip": "c46306110ad35cdb8daee27da22a72b3836d3c4f8d8da7dd3bf6d5667f4e47b0",
+    "data/train-00004-of-00024.zip": "70543665daebe5a38d79aa56a6cc57a7c3e6716d8216cea0eb9a26e8886f364c",
+    "data/train-00005-of-00024.zip": "1c8bd3a006fe36875bacb396f700dab07b62f96826611e764d11197dca42d390",
+    "data/train-00006-of-00024.zip": "932ae13164db5380d9f95d111eada4f503740b2057618be26c73d532d1de524e",
+    "data/train-00007-of-00024.zip": "470a101b6b824bb2f0e5de112aa8dd742a3c27f4cf9005e98c5c164ebbf81924",
+    "data/train-00008-of-00024.zip": "41de518bb166f350646a817aaf82fa63753b8509ec9ba2befabaed213db38f73",
+    "data/train-00009-of-00024.zip": "37987ef33fdc6cb325a1ee1618fa4ef524b3a21021fd51b494abf490a0bf011a",
+    "data/train-00010-of-00024.zip": "005f03134e8f154680dac2472ca599766e017e898812a02382bd6c5545e02fb4",
+    "data/train-00011-of-00024.zip": "23a05c4fbe7364cb8237d2ce836b90696cc5a62630b989c1612bacaa37e7ff2d",
+    "data/train-00012-of-00024.zip": "0a6d2aedb8fbc23b3e013294014fe8744ff7f964883b2002cdc8d6f6b4261c9e",
+    "data/train-00013-of-00024.zip": "5f6378a39a3c6f1fbb72bb6643c46440e5976a2e32ee15a539da82824bf399e7",
+    "data/train-00014-of-00024.zip": "48f84456ccbe8227d6f0c255cf723c83ee0ea8e1f9220b6de50ba33c612cf5cb",
+    "data/train-00015-of-00024.zip": "8be5deb250bc2cff05a17fa56dd7081b73a8e4b81e48dc069cf54987884cbf6d",
+    "data/train-00016-of-00024.zip": "fc8c3e4f43ad9cf9d9393eebfd906774e0aa25795e303f4059bc052764fe08b3",
+    "data/train-00017-of-00024.zip": "2d24c1cd2928d78311d1c44a45c20df8db2580d7883328b65a93574f96865d33",
+    "data/train-00018-of-00024.zip": "17e3ac59223b979b6dbe9ebcef5f431f4026b836e60d626fa986efed6ca228cd",
+    "data/train-00019-of-00024.zip": "ec01e36038c4b845a04e690f2922442a93cfe14eeca2b4139339b5dffcb73655",
+    "data/train-00020-of-00024.zip": "d32d4ccb817f935af916c0581dc421646ef61727c45663112cb5325dece65fe3",
+    "data/train-00021-of-00024.zip": "cb4e1acf2d8fd2330f1ad580dea3e439eae89e74fc7ac355270211bf4ebf8c06",
+    "data/train-00022-of-00024.zip": "387eef104189329aa0808358fdc3d0162ba7957bd40f819a5625598ae630745d",
+    "data/train-00023-of-00024.zip": "8ca59a086f9e1904583067f0ef578e5e73949c0c0c5fbfb418450669e99f33e5",
+    "data/validation-00000-of-00006.zip": "e488d0a2057afd6d8e171f177026e262bb72b618ea92f92da00f5b95f0cc336b",
+    "data/validation-00001-of-00006.zip": "9ff68cfa8483a171c95aac95519e90674766ef1ead3ced4200576338be5b35ff",
+    "data/validation-00002-of-00006.zip": "794f35497eafae29907e826dc2ec3fa22444225a5f0bff4884b7746c6a1c6cdd",
+    "data/validation-00003-of-00006.zip": "88746076da2180a87dcf7cca057f59de66a707749272d5476b9f38cbd5a5724f",
+    "data/validation-00004-of-00006.zip": "8c45c97cbcd039aceba91f9dbc9a61d61afa699c76b87ddd472a8052c3f9abf8",
+    "data/validation-00005-of-00006.zip": "3c5543c4181683d8db371555269a470c2e8cd43605d7fa739f02b239d19eb9b2"
+  },
+  "available_counts": {
+    "train": 24080,
+    "validation": 6020
+  },
+  "pretrained_weights_downloaded": false
+}

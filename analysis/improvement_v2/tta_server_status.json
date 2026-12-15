@@ -1,0 +1,10 @@
+{
+  "stage": "ready_for_local_backup",
+  "updated_utc": "2026-12-11T17:57:09.903580+00:00",
+  "selected": "d4",
+  "archive": {
+    "path": "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2.zip",
+    "bytes": 63384444,
+    "sha256": "bac8aef5bafecfce85c9b1eafa2134711f55d569354866d8c7337fb5de905c5e"
+  }
+}

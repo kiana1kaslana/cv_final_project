@@ -1,0 +1,17 @@
+{
+  "created_local": "2026-12-12",
+  "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+  "candidate": "one fixed D4 probability average, eight rotations/reflections, no scale or threshold search",
+  "reference": "identity inference on the exact same source examples in FP32",
+  "samples": 384,
+  "seed": 20261211,
+  "validation_ids": "runs/v2_robust_aug/validation_ids.json",
+  "selection_rule": "D4 only if 0.5 clean Dice + 0.5 mean stressed Dice strictly improves",
+  "clean_regression_limit": 0.015,
+  "precision": "FP32, TF32 disabled for both variants",
+  "tile": 512,
+  "overlap": 128,
+  "iteration_disclosure": "Planned after observing robust model official score 0.46405/0.49317; the fixed candidate is selected using source validation only.",
+  "official_test_data_used_for_training": false,
+  "official_scores_used_for_candidate_selection": false
+}

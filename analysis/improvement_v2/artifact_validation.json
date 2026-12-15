@@ -1,0 +1,10 @@
+{
+  "report_pdf": "report/main_v2.pdf",
+  "pages_total_including_references": 7,
+  "cvpr_year": 2027,
+  "tex_overfull_warnings": 0,
+  "slides": 12,
+  "speaker_notes_seconds": 600,
+  "visual_review": "All 12 slide previews and all report pages reviewed; no clipping or overlap observed. No native PowerPoint runtime verification.",
+  "author_fields": "blank as requested"
+}

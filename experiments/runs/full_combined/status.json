@@ -1,0 +1,7 @@
+{
+  "completed_epochs": 40,
+  "planned_epochs": 40,
+  "status": "complete",
+  "best_score": 0.9714965364675148,
+  "selection_metric": "macro_dice"
+}

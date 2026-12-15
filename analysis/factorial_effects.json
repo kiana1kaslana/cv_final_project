@@ -1,0 +1,13 @@
+{
+  "unit": "percentage_points",
+  "metric": "validation_macro_dice",
+  "difference_from_baseline": {
+    "baseline": 0.0,
+    "context": 0.022860093140963933,
+    "boundary": 0.07222113492288962,
+    "combined": 0.08012549493818799
+  },
+  "interaction": -0.01495573312566556,
+  "single_seed": true,
+  "official_kaggle_score": false
+}

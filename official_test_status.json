@@ -1,0 +1,38 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "checked_date": "2026-12-12",
+  "official_download_http_status_without_authentication": 401,
+  "data_downloaded": true,
+  "user_confirmed_local_test_archive_available": true,
+  "test_used_for_training": false,
+  "official_score": {
+    "public": 0.5139,
+    "private": 0.53034
+  },
+  "submission_performed": true,
+  "remaining_requirement": null,
+  "user_has_kaggle_account": true,
+  "browser_login_verified": true,
+  "late_submission_entry_visible": true,
+  "competition_rules_accepted": true,
+  "rules_acceptance_evidence": "Kaggle Rules page visibly states: You have accepted the rules for this competition. Good luck!",
+  "server_checkpoint_sha256_verified": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+  "official_test_images": 946,
+  "official_validation_images_excluded": 100,
+  "submission_successful": true,
+  "official_inference_complete": true,
+  "local_prediction_audit_passed": true,
+  "server_shutdown_verified": false,
+  "submission_file": "robust_d4_v2.csv",
+  "score_evidence_file": "analysis/improvement_v2/official_d4_result.json",
+  "encoding_convention_conflict_unresolved": true,
+  "original_F_order_score": {
+    "public": 0.24786,
+    "private": 0.24979
+  },
+  "server_state": "guest shutdown issued; cloud stopped state unverified",
+  "current_encoding": "C; matches downloaded reference",
+  "robustness_study_status": "complete",
+  "inference": "D4",
+  "goal_public_above_0_5": true
+}

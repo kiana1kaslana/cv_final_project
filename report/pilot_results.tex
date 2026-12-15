@@ -1,0 +1,13 @@
+The completed pilot uses 512 training images and 128 validation images selected deterministically from the first available shard of each split. All four variants use 256-pixel inputs, base width 16, batch size 4, seed 42, and five epochs. This deliberately short experiment checks the implementation and optimization behavior; it does not measure convergence or full-data generalization. Baseline training was stopped after epoch one and successfully resumed for the remaining four epochs.
+
+\input{../analysis/pilot_table}
+
+The boundary-only model reaches 75.54\% validation macro Dice versus 71.10\% for the baseline, a difference of 4.44 percentage points in this pilot. However, boundary F1 is slightly lower (76.94\% versus 77.59\%). The combined model has the highest boundary F1 (79.31\%) but only 0.64\% water Dice. Its 74.78\% pixel accuracy is similar to the baseline's 74.60\%, illustrating why accuracy alone is insufficient for an imbalanced segmentation task. These observations are descriptive and do not establish statistically significant improvements.
+
+At width 16, the baseline and context model contain 1.964M and 2.620M trainable parameters, respectively. The auxiliary head adds 17 parameters. All four pilots reached their best validation Dice at the fifth and final epoch, so a longer training horizon is needed before interpreting the ranking as architectural quality. The combined model's failure is consistent with incomplete rare-class learning, but these measurements alone cannot establish its cause.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../docs/figures/pilot_class_dice.pdf}
+\caption{Measured pilot classwise Dice. The combined model's water failure is not apparent from overall pixel accuracy.}
+\end{figure}

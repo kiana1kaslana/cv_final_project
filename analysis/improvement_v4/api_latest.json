@@ -1,0 +1,102 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-14T14:31:01.677174+00:00",
+  "submissions": [
+    {
+      "ref": 59872215,
+      "file_name": "canopy_v4.csv",
+      "date": "2026-12-14T14:29:51.640000",
+      "description": "Same scratch U-Net / D4 / multi-scale roof filter as prior 0.54830 public submission. Frozen canopy rule combines network evidence with local color and texture. Selected using sparse approximate visual checks on separate VAL only, with disjoint development and check images. No training on VAL or test, no target pseudo-labels, no external weights. Iterative late evaluation, C-order RLE.",
+      "error_description": "",
+      "public_score": "0.56675",
+      "private_score": "0.59927",
+      "status": "COMPLETE",
+      "url": "/submissions/59872215/59872215.raw",
+      "bytes": 45139938
+    },
+    {
+      "ref": 59871311,
+      "file_name": "roof_v3.csv",
+      "date": "2026-12-14T14:10:16.507000",
+      "description": "Scratch U-Net, same source-only Aug epoch 12 weights. D4 predictions at 512 and 320. A connected high-confidence roof filter was selected using approximate visual roof outlines on the separate VAL-only folder (62 development, 28 check, 10 excluded). No parameter training on VAL, no test-set training or pseudo-labels. CUDA mixed precision, C-order RLE. Iterative follow-up to the prior D4 evaluation.",
+      "error_description": "",
+      "public_score": "0.54830",
+      "private_score": "0.58242",
+      "status": "COMPLETE",
+      "url": "/submissions/59871311/59871311.raw",
+      "bytes": 72176347
+    },
+    {
+      "ref": 59713235,
+      "file_name": "robust_d4_v2.csv",
+      "date": "2026-12-11T17:58:45.817000",
+      "description": "Same source-trained robust U-Net checkpoint as prior 0.46405/0.49317 result. One fixed D4 inference candidate (8 rotations/reflections, inverse-transform probability average) selected by paired clean/stressed source validation: 0.96226175 to 0.96510605. No additional training, external weights, target pseudo-labels, scale or threshold search. FP32, TF32 disabled, tile 512/overlap 128, C-order RLE. Iterative follow-up after earlier official feedback.",
+      "error_description": "",
+      "public_score": "0.51390",
+      "private_score": "0.53034",
+      "status": "COMPLETE",
+      "url": "/submissions/59713235/59713235.raw",
+      "bytes": 84175093
+    },
+    {
+      "ref": 59712766,
+      "file_name": "robust_selected_v2.csv",
+      "date": "2026-12-11T17:46:05.257000",
+      "description": "Course model trained without external pretrained weights. Continue our own scratch U-Net on the original 24,080 SyntheWorld training images with appearance augmentation. Epoch 12 selected among two fixed 12-epoch variants using source-only clean/corruption validation. No target training or pseudo-labels. FP32 tile 512/overlap 128, no TTA. Reference C-order RLE, absent classes one space. Compare learning gain with prior C-order baseline, not the F-order diagnostic.",
+      "error_description": "",
+      "public_score": "0.46405",
+      "private_score": "0.49317",
+      "status": "COMPLETE",
+      "url": "/submissions/59712766/59712766.raw",
+      "bytes": 99640533
+    },
+    {
+      "ref": 59705159,
+      "file_name": "baseline_reference_order_C.csv",
+      "date": "2026-12-11T13:59:20.543000",
+      "description": "Encoding diagnostic only: identical frozen epoch-39 scratch U-Net masks as the prior F-order submission. C-order RLE matches downloaded official test_segmentation.py and published second-place code. No retraining, class remapping, threshold or pixel changes. Kept separate from source-only robustness experiments.",
+      "error_description": "",
+      "public_score": "0.42751",
+      "private_score": "0.43810",
+      "status": "COMPLETE",
+      "url": "/submissions/59705159/59705159.raw",
+      "bytes": 148088369
+    },
+    {
+      "ref": 59704024,
+      "file_name": "submission_kaggle.csv",
+      "date": "2026-12-11T13:23:55.947000",
+      "description": "Course evaluation: scratch U-Net with context + boundary heads; course SyntheWorld data only. Frozen combined epoch 39; FP32 tile 512/overlap 128; no TTA. Fortran RLE per Evaluation. Identical masks to prior unscored uploads; absent classes use one space as in official reference script.",
+      "error_description": "",
+      "public_score": "0.24786",
+      "private_score": "0.24979",
+      "status": "COMPLETE",
+      "url": "/submissions/59704024/59704024.raw",
+      "bytes": 142364141
+    },
+    {
+      "ref": 59703873,
+      "file_name": "submission.csv",
+      "date": "2026-12-11T13:19:05.030000",
+      "description": "Course evaluation: scratch U-Net, context + boundary heads; course SyntheWorld data only. Combined epoch 39 selected before test access. FP32, tile 512, overlap 128, no TTA; Fortran RLE per Evaluation. Same predictions as failed gzip upload; original CSV.",
+      "error_description": "Submission contains null values",
+      "public_score": "",
+      "private_score": "",
+      "status": "ERROR",
+      "url": "/submissions/59703873/59703873.raw",
+      "bytes": 142363662
+    },
+    {
+      "ref": 59703526,
+      "file_name": "submission.csv.gz",
+      "date": "2026-12-11T13:09:12.627000",
+      "description": "Course evaluation: scratch U-Net with context and boundary heads, trained on course-provided SyntheWorld 4-class data. Combined epoch 39, selected before test access. FP32; tile 512, overlap 128; no TTA. Original dimensions, Fortran-order RLE per Evaluation page.",
+      "error_description": "No .csv or .parquet found after extracting the submission archive",
+      "public_score": "",
+      "private_score": "",
+      "status": "ERROR",
+      "url": "/submissions/59703526/59703526.raw",
+      "bytes": 56621008
+    }
+  ]
+}

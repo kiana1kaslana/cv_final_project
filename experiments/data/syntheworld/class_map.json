@@ -1,0 +1,40 @@
+{
+  "class_names_in_id_order": [
+    "other",
+    "buildings",
+    "water",
+    "trees"
+  ],
+  "ignore_index": 255,
+  "source_to_target": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 3,
+    "6": 2,
+    "7": 0,
+    "8": 1
+  },
+  "undefined": "Every other source ID and nonopaque pixel maps to 255.",
+  "class_order_source": "https://www.kaggle.com/competitions/ground-cover-segmentation-challenge-by-duality-ai-lunate-ai/data",
+  "archives": {
+    "512-1.zip": "9b6f6fe9388f134f24d2ef9ea8b2ad4ea00bb71acde9154224aac200e27ddd84",
+    "512-2.zip": "8068b30ebf0ca0617b42865dbc2cf21b8c98fe66692d82106dcc4fda5a6160e1",
+    "512-3.zip": "a70264f99427c85517818265d9cb7cc7460c45c98fc714d8d45a5203dd2480d4"
+  },
+  "seed": 42,
+  "validation_fraction_of_unique_rgb": 0.2,
+  "pairs_per_split": {
+    "train": 24080,
+    "val": 6020
+  },
+  "source_dataset": "JTRNEO/SyntheWorld",
+  "source_revision": "3fa756c3ae2a2e0619377bcddbbbebd51d6a5f1b",
+  "source_dataset_url": "https://huggingface.co/datasets/JTRNEO/SyntheWorld",
+  "license": "CC-BY-NC-4.0",
+  "hub_split_names": {
+    "train": "train",
+    "val": "validation"
+  }
+}

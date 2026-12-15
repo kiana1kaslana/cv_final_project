@@ -1,0 +1,11 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-11T13:58:55.952742+00:00",
+  "action": "submitted",
+  "file": "baseline_reference_order_C.csv",
+  "sha256": "935b581c64dfba2389785e2f9b944941707ea9138c46bef5ad88ed3b41d7b964",
+  "bytes": 148088369,
+  "description": "Encoding diagnostic only: identical frozen epoch-39 scratch U-Net masks as the prior F-order submission. C-order RLE matches downloaded official test_segmentation.py and published second-place code. No retraining, class remapping, threshold or pixel changes. Kept separate from source-only robustness experiments.",
+  "message": "Successfully submitted to Ground Cover Segmentation Challenge, by Duality AI+Lunate AI",
+  "ref": 59705159
+}

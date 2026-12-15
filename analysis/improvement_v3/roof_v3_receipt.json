@@ -1,0 +1,11 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-14T14:09:58.778403+00:00",
+  "action": "submitted",
+  "file": "roof_v3.csv",
+  "sha256": "f3cd53056034b701d95f0490caa72c0a07ab5d3c666a974249dc4f92c7f21197",
+  "bytes": 72176347,
+  "description": "Scratch U-Net, same source-only Aug epoch 12 weights. D4 predictions at 512 and 320. A connected high-confidence roof filter was selected using approximate visual roof outlines on the separate VAL-only folder (62 development, 28 check, 10 excluded). No parameter training on VAL, no test-set training or pseudo-labels. CUDA mixed precision, C-order RLE. Iterative follow-up to the prior D4 evaluation.",
+  "message": "Successfully submitted to Ground Cover Segmentation Challenge, by Duality AI+Lunate AI",
+  "ref": 59871311
+}

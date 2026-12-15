@@ -1,0 +1,8 @@
+# Preserve the byte-level hashes in the frozen inference plans on Windows and Linux.
+* -text
+*.pt binary
+*.png binary
+*.npz binary
+*.pdf binary
+*.pptx binary
+*.zip binary

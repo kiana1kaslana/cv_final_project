@@ -1,0 +1,11 @@
+{
+  "repo": "emiliiia/SyntheWorld-Ground-Cover-4Class",
+  "revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+  "trusted_checksums_sha256": "25388177033adc02aad72106b73088d4e4f7172724ca63ac41e543561c6953ee",
+  "counts": {
+    "train": 24080,
+    "validation": 6020
+  },
+  "endpoint": "https://hf-mirror.com",
+  "pretrained_weights_downloaded": false
+}

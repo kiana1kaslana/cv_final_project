@@ -1,0 +1,22 @@
+{
+  "initial_checkpoint": "runs/full_combined/best.pt",
+  "initial_sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+  "initial_training_epoch": 39,
+  "manifest_hashes": {
+    "train": "0f0d06ab9c00f3bd7268206af76773f3e32c7275c5769e4a67aa343271c8577c",
+    "validation": "1bcca2704d0a02096cbc84c3689e56dabde46435b73d57e08b6d70bd32fbf709"
+  },
+  "training_samples": 24080,
+  "validation_samples": 384,
+  "official_test_data_used": false,
+  "official_scores_used_for_selection": false,
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "source_sha256": {
+    "train_robust.py": "6a376bc77fff0375726e98c7d75dfdc7fcee417011eb60619a7313451cf056af",
+    "segmentation/robustness.py": "6bed8210d03fb9f7ffe420c1cc6ec991092c5d3630a48ab668555d6fdc1aabd7",
+    "train.py": "08203d67a11955c3c7b3e9f288f676b2693bc4ea50ec779cc3b3dc9f9af3c24f",
+    "segmentation/model.py": "e7fe559ce68284a4d9f99792e8a8aec79038bc69e792cfa29675c181b5cff059"
+  }
+}

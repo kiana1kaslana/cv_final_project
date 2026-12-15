@@ -1,0 +1,70 @@
+{
+  "loss": 0.08099216286872708,
+  "ce": 0.0956761244498812,
+  "dice_loss": 0.06630820138905928,
+  "boundary_loss": 0.0,
+  "miou": 0.9439729583738399,
+  "macro_dice": 0.9709238824495425,
+  "pixel_accuracy": 0.9635793994206352,
+  "per_class": {
+    "other": {
+      "iou": 0.9200283853970329,
+      "dice": 0.9583487331691557,
+      "support_pixels": 649523733
+    },
+    "buildings": {
+      "iou": 0.9663698855703693,
+      "dice": 0.9828973609307102,
+      "support_pixels": 431370517
+    },
+    "water": {
+      "iou": 0.9813154802342726,
+      "dice": 0.9905696392360908,
+      "support_pixels": 24546675
+    },
+    "trees": {
+      "iou": 0.9081780822936849,
+      "dice": 0.9518797964622135,
+      "support_pixels": 472333963
+    }
+  },
+  "confusion_matrix": [
+    [
+      615154430,
+      4960025,
+      151677,
+      29257601
+    ],
+    [
+      5931718,
+      423280581,
+      6375,
+      2151843
+    ],
+    [
+      147453,
+      3485,
+      24307628,
+      88109
+    ],
+    [
+      13022586,
+      1676912,
+      65725,
+      457568740
+    ]
+  ],
+  "absent_class_policy": "exclude only when both prediction and truth are absent",
+  "boundary_f1": 0.9552148453043857,
+  "boundary_precision": 0.9955101018412454,
+  "boundary_recall": 0.9180547486433426,
+  "boundary_tolerance_pixels": 2,
+  "samples": 6020,
+  "split": "synthetic_validation",
+  "checkpoint_epoch": 39,
+  "resolution": 512,
+  "checkpoint_sha256": "66c20c85dd7103241387d79a0d2c9353e574c321332f17633fccf8b2b3c61df2",
+  "validation_manifest_sha256": "1bcca2704d0a02096cbc84c3689e56dabde46435b73d57e08b6d70bd32fbf709",
+  "evaluation_source_sha256": "08e3f4fafe95f0683aade9f0d08e0379334c312824861d54901d45baf3350eeb",
+  "official_kaggle_score": false
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "motivation": "Official baseline was low; diagnose format separately from source-only robustness training.",
+  "initial_checkpoint": "runs/full_combined/best.pt",
+  "initial_sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+  "training_data": "Only the original 24080 SyntheWorld training images",
+  "training_data_test_or_validation_included": false,
+  "epochs_per_variant": 12,
+  "variants": [
+    "robust_aug",
+    "robust_mixstyle"
+  ],
+  "learning_rate": 5e-05,
+  "seed": 20261211,
+  "validation": {
+    "source": "384 fixed original-validation images stratified by source archive",
+    "modes": [
+      "clean",
+      "grayscale",
+      "low_contrast",
+      "dark",
+      "low_resolution"
+    ],
+    "selection": "0.5 clean macro Dice + 0.5 mean stressed macro Dice",
+    "clean_regression_limit": 0.015,
+    "baseline_is_eligible": true
+  },
+  "official_test_use": "Inference only after model selection; no pseudo labels, adaptation, or training.",
+  "encoding_diagnosis": "Separately resolve Evaluation F versus official reference C; preserve original scores and predictions. Do not attribute transport-format changes to training gains.",
+  "external_pretrained_weights": false,
+  "own_project_checkpoint_continuation": true,
+  "mixstyle_reference": "https://github.com/KaiyangZhou/mixstyle-release",
+  "shutdown_after_backup": true
+}

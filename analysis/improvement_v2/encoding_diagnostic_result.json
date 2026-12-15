@@ -1,0 +1,12 @@
+{
+  "controlled_comparison": "Identical frozen epoch-39 model masks for all 946 images; only serialization order differs",
+  "F": {"submission_ref": 59704024, "public_score": 0.24786, "private_score": 0.24979},
+  "C": {"submission_ref": 59705159, "public_score": 0.42751, "private_score": 0.43810},
+  "masks_changed": false,
+  "training_gain": false,
+  "order_for_subsequent_submissions": "C",
+  "basis": "Downloaded official reference uses mask.flatten() (C), also used in published second-place solution. The single diagnostic is consistent with that implementation.",
+  "unresolved_documentation_conflict": "Evaluation prose says column-major F; no authoritative organizer clarification received.",
+  "checkpoint_selection_uses_official_scores": false,
+  "further_encoding_search_planned": false
+}

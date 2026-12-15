@@ -1,0 +1,56 @@
+{
+  "split": "check",
+  "parity": 1,
+  "baseline": {
+    "gate": "baseline",
+    "stress_dice": 0.21172,
+    "VAL_predicted_pixels": 7222,
+    "VAL_total_pixels": 14044071,
+    "VAL_rate": 0.000514238357239863,
+    "counts": [
+      216441,
+      225066,
+      1819505
+    ]
+  },
+  "winner": {
+    "gate": [
+      3,
+      4000,
+      true
+    ],
+    "stress_dice": 0.95407,
+    "VAL_predicted_pixels": 0,
+    "VAL_total_pixels": 14044071,
+    "VAL_rate": 0.0,
+    "counts": [
+      1709310,
+      1763694,
+      1819505
+    ]
+  },
+  "candidates": [
+    {
+      "gate": [
+        3,
+        4000,
+        true
+      ],
+      "stress_dice": 0.95407,
+      "VAL_predicted_pixels": 0,
+      "VAL_total_pixels": 14044071,
+      "VAL_rate": 0.0,
+      "counts": [
+        1709310,
+        1763694,
+        1819505
+      ]
+    }
+  ],
+  "caveat": "VAL has no reliable positive water labels. Its total predicted area is only a false-alarm proxy. Stress labels are synthetic.",
+  "hashes": {
+    "v5_water_probe.py": "217dbfdd5d9a17a746cb7c832c922751cba1f077c10ebdc6765695f40bbaa008",
+    "choose_hydro.py": "a7334410287df5d8480ec4b0afff7d6feeb00b67c81fe07d12686127251dca2d",
+    "segmentation/hydro.py": "ae6601afaaebc8bb9ccb7e1b1854905cfc5d8042215ce96f3242086a7de7dca6"
+  }
+}

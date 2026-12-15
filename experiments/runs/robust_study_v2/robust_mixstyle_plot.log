@@ -1,0 +1,2 @@
+
+COMMAND: ["/home/ubuntu/ground_cover_project_20261210/.venv/bin/python", "plot_logs.py", "/home/ubuntu/ground_cover_project_20261210/runs/v2_robust_mixstyle"]

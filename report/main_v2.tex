@@ -1,0 +1,122 @@
+% Course experiment report, using the official CVPR2027-v1 style.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[pagenumbers]{template/cvpr}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[breaklinks,colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2027}
+\title{Ground-Cover Segmentation from Scratch:\\Architecture, Appearance Robustness, and Evaluation}
+\author{Names: \underline{\hspace{3.5cm}}\\Student IDs: \underline{\hspace{3.5cm}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{v2_abstract}
+\end{abstract}
+
+\section{Introduction}
+Ground-cover segmentation assigns a semantic category to every image pixel. The course task uses four categories: other, buildings, water, and trees. Accurate masks can support land-cover inventory and environmental analysis, but aerial imagery contains large scale changes, irregular boundaries, shadows, and ambiguous textures.
+
+The course prohibits pretrained models and test-set leakage. Therefore, we train every model parameter from random initialization using only the designated training data. The experiment asks whether architectural context and supervision of class boundaries help a compact encoder--decoder learn from synthetic imagery. We do not claim that the proposed combination is a new general-purpose segmentation architecture.
+
+Our contributions to this course project are (1) a working and auditable scratch-training pipeline, (2) a controlled two-factor ablation of context aggregation and boundary supervision, and (3) reproducible records linking each checkpoint to its data manifests, configuration, environment, and epoch-level measurements.
+
+\section{Related Work}
+U-Net combines an encoder and decoder with skip connections to preserve spatial detail~\cite{ronneberger2015unet}. We adopt that design principle, using same-padding convolutions, GroupNorm~\cite{wu2018group}, and bilinear upsampling. The implementation is a U-Net variant rather than an exact replication of the original valid-convolution architecture.
+
+DeepLab uses atrous convolution and multi-scale context aggregation~\cite{chen2018deeplab}. Inspired by this principle, our optional bottleneck module applies four parallel dilated convolutions and a residual projection. Our auxiliary boundary target is derived directly from label transitions. It supplies extra supervision to the shared decoder, with no additional manually annotated data.
+
+The input images originate from SyntheWorld~\cite{song2024syntheworld} and are distributed as a course-specific four-class remapping~\cite{course_data}. Synthetic training data and independently sourced competition images create a domain-shift problem. A high synthetic-validation score alone does not establish performance on real images.
+
+\section{Data and Evaluation Protocol}
+The designated release contains 24,080 training pairs and 6,020 validation pairs at $512\times512$ resolution. Labels are other=0, buildings=1, water=2, trees=3, and ignore=255. The dataset card states that the release groups identical decoded RGB images and assigns 20\% of unique images to validation with seed 42. We retain this supplied split. Dataset revision and manifest checksums are distributed with the experiment records.
+
+Before training, the pipeline verifies archive SHA-256 checksums, image--mask dimensions, permissible label IDs, sample IDs, and paths. The full audit finds zero cross-split duplicate RGB images using hashes of decoded pixels. Exact hashing does not detect nearby or visually similar scenes. The supplied archive-based sample IDs do not establish independent scene groups, so we make no claim of scene-disjoint validation. All masks are resized by nearest-neighbour interpolation. Image normalization is a fixed mapping from $[0,1]$ to $[-1,1]$, requiring no external pretrained statistics.
+
+Training images receive horizontal and vertical flips independently with probability 0.5 and a uniformly sampled right-angle rotation. With probability 0.5, a crop spanning 70--100\% of each dimension is resized to the input size. Image-only brightness and contrast factors are sampled from $[0.8,1.2]$, saturation from $[0.65,1.25]$, and Gaussian blur is applied with probability 0.15. Validation images have deterministic resizing and no random augmentation. Test images never enter gradient updates or pseudo-label training. The initial architecture study precedes test access. A later robustness study follows the first official evaluation; its fixed source-only selection protocol and this chronology are reported separately.
+
+\paragraph{Metrics.} We aggregate a global confusion matrix over valid pixels. For class $c$,
+\begin{equation}
+\begin{aligned}
+\mathrm{IoU}_c&=\frac{TP_c}{TP_c+FP_c+FN_c},\\
+\mathrm{Dice}_c&=\frac{2TP_c}{2TP_c+FP_c+FN_c}.
+\end{aligned}
+\end{equation}
+We report classwise scores, macro averages, and pixel accuracy. A class absent from both truth and prediction is excluded from the macro average; a class with false-positive predictions and no true pixels scores zero. Ignore pixels contribute to neither loss nor metric counts. Validation macro Dice, with the global pixel aggregation defined above, selects the best checkpoint. We additionally report class-transition boundary F1 with a two-pixel square-neighbourhood tolerance ($5\times5$ matching window), computed from the final argmax segmentation masks for every variant. A three-pixel halo around ignore pixels and the image border is excluded from this boundary metric. Official scoring remains a separate measurement on the hidden test labels.
+
+\section{Method}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../docs/figures/architecture.pdf}
+\caption{Model family. Context aggregation and auxiliary boundary supervision are independently enabled for the factorial ablation. All weights are initialized randomly.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Scratch U-Net}
+The encoder has five stages with channel widths $(w,2w,4w,8w,16w)$ and max-pooling between stages. Each block contains two $3\times3$ convolutions with GroupNorm and ReLU. The decoder upsamples to each skip feature's exact dimensions, concatenates the skip, and applies a convolutional block. A $1\times1$ classifier outputs four logits per pixel. Kaiming initialization is applied to convolutions; no external weights are loaded.
+
+\subsection{Multi-Scale Context}
+At the bottleneck, four parallel $3\times3$ convolutions with dilation rates $(1,2,4,8)$ produce $4w$ channels each. Concatenation restores $16w$ channels, followed by a $1\times1$ projection and residual addition. This module expands the available spatial context, but also adds parameters. Parameter counts and training time are therefore included in experiment records rather than attributing any improvement solely to receptive field.
+
+\subsection{Boundary Supervision}
+A pixel is marked as a boundary if its label differs from a valid four-neighbour label; both sides of a transition are marked. Ignore pixels and their $3\times3$ neighbourhood are excluded from boundary supervision, as is the outer image border. A $1\times1$ auxiliary head predicts boundary logits from the final decoder features. Positive boundary weight is the negative-to-positive pixel ratio within valid batch pixels, clipped to $[1,20]$.
+
+The segmentation objective is
+\begin{equation}
+L_{\rm seg}=0.5L_{\rm CE}+0.5L_{\rm Dice}.
+\end{equation}
+Soft Dice aggregates predicted probabilities and one-hot labels across valid pixels in the mini-batch:
+\begin{equation}
+L_{\rm Dice}=1-\frac{1}{4}\sum_{c=0}^{3}
+\frac{2\sum_{i\in V}p_{ic}y_{ic}+\epsilon}
+{\sum_{i\in V}p_{ic}+\sum_{i\in V}y_{ic}+\epsilon},
+\end{equation}
+where $V$ contains valid batch pixels and $\epsilon=10^{-6}$. Unlike the reported hard-label metric, the loss averages all four classes in every batch. Boundary variants optimize
+\begin{equation}
+L=L_{\rm seg}+0.2L_{\rm boundary},
+\end{equation}
+where $L_{\rm boundary}$ is weighted binary cross-entropy. The boundary output is not required for segmentation inference.
+
+\input{v2_method}
+
+\section{Experiments}
+\subsection{Controlled Design}
+We compare baseline, context-only, boundary-only, and combined models with the same data, seed, augmentation policy, optimization recipe, and 40-epoch budget. Inputs are $512\times512$, base width is 32, and batch size is 4. AdamW uses initial learning rate $3\times10^{-4}$ and weight decay 0.01, with three warmup epochs followed by cosine decay towards a 5\% learning-rate floor. Training uses automatic mixed precision and gradient-norm clipping at 1.0. Six data-loading workers read PNG pairs directly from the verified ZIP shards to fit the dataset on a 20\,GB data disk. All four runs use seed 42 on one RTX 4090 (24\,GB), with Python 3.12.8 and PyTorch 2.6.0+cu124.
+
+The settings are shared across variants; no per-variant hyperparameter search is conducted. A five-epoch pilot on 512 training and 128 validation images, at resolution 256 and width 16, checks the training, evaluation, and checkpoint-restoration paths. Pilot logs are included for transparency, but the quantitative comparisons below use the full dataset and are not pooled with pilot measurements.
+
+Training records include full configuration, package versions, hardware, source hashes, data manifest hashes, learning rate, elapsed time, loss components, and train/validation metrics at every epoch. Best and last checkpoints include optimizer, scheduler, mixed-precision scaler, and random states. The pipeline rejects attempts to resume with different settings or manifests.
+
+\subsection{Full-Data Results}
+\input{full_results}
+
+\input{v2_results}
+
+\subsection{Qualitative Analysis}
+The following panels diagnose the initial four-way architecture experiment. They use the original checkpoints, not the later robustness checkpoints.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../docs/figures/full_qualitative.pdf}
+\caption{Input, ground truth, baseline, and the combined model from the initial architecture study. Gray: other; red: buildings; blue: water; green: trees. The first row is the fixed first validation sample. The second is the lowest-pixel-accuracy sample of the original combined model, chosen explicitly for failure diagnosis. These examples are not estimates of average performance. Rendered predictions use FP32 inference; aggregate quantitative evaluation uses the logged mixed-precision protocol.}
+\label{fig:qualitative}
+\end{figure*}
+\input{full_qualitative_discussion}
+
+\section{Limitations and Reproducibility}
+The study has one training seed and one supplied validation split. Small differences may change under different initialization, training order, or scene composition. Validation data select both the best epoch and the final variant, so the selected score is not an unbiased estimate of future test performance. Image-bootstrap intervals condition on already selected checkpoints and cannot remove that selection effect. Context aggregation changes parameter count, and the experiment lacks a parameter-matched control. Boundary F1 depends on its chosen matching tolerance. Exact image hashing does not exclude related or overlapping scenes. Official results measure cross-source performance separately from source validation. The follow-up was motivated by an already observed official score, so it is an iterative study rather than an untouched single-shot evaluation. No test labels, target pseudo-labels or target statistics are used in training.
+
+Original-resolution prediction uses overlapping tiles, averages class probabilities, and emits class-ID PNG masks with a separate color visualization. The verified competition CSV schema is \texttt{id,class,predicted}, with four rows per image. The final encoder uses explicit row-major, one-indexed run-length encoding to match the downloaded reference code, after the isolated diagnostic described above. Empty masks use one ASCII space. We verify exact reconstruction and original dimensions for every image. Official API receipts identify each submitted file and score. The repository includes scripts to download and audit data, train, evaluate, predict, plot curves, and regenerate diagrams.
+
+\section{Conclusion}
+\input{v2_conclusion}
+
+\paragraph{Team contributions.} \underline{\hspace{4.8cm}}
+
+\paragraph{Assistance disclosure.} Codex assisted in implementation, tests, experiment orchestration, figures, and report preparation. The group must review the code and results, complete authorship and contributions, and follow the course's applicable assistance policy.
+
+{\small
+\bibliographystyle{template/ieeenat_fullname}
+\bibliography{references}}
+\end{document}

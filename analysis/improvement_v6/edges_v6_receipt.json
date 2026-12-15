@@ -1,0 +1,11 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-14T15:07:10.285915+00:00",
+  "action": "submitted",
+  "file": "edges_v6.csv",
+  "sha256": "13b1377ec3c9bb776608e7dfa6d65db3f91cb9a29ddfbc3017ed88d4e12b3120",
+  "bytes": 48691420,
+  "description": "Scratch-trained U-Net. Same D4 and two scales. Refine connected rooftops, reduce dark cast shadows and add narrow water support. Assessed with source-validation lake/channel simulations and approximate visual checks on the separate VAL-only folder, including reuse of earlier validation proxies. No target training, pseudo-labels or external weights. Iterative late evaluation. C-order RLE.",
+  "message": "Successfully submitted to Ground Cover Segmentation Challenge, by Duality AI+Lunate AI",
+  "ref": 59873820
+}

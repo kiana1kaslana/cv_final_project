@@ -1,0 +1,63 @@
+{
+  "approximate_visual_proxy_only": true,
+  "fold": "check",
+  "indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96
+  ],
+  "ignored": 15,
+  "files": {
+    "analysis/improvement_v4/tree_point_labels.json": "54f2ee75215f5c5e526b6867e37af941e68b213fc1fcde406601ec72855c6206",
+    "analysis/improvement_v4/points.json": "a93fc4774187fb03f647b7a84b2aff48ef091b911a9c0602bfef7993706f591f",
+    "segmentation/canopy.py": "6d0452e98ba5f62cc604d4e4db181a6725890c5cb52688eb23587e6d4c697194",
+    "choose_canopy.py": "2fc03f69b9ae39135a056124529f900f2b47a9d564faf9b19b0e6f9d1bff76f4"
+  },
+  "baseline": {
+    "dice": 0.39394,
+    "tp": 13,
+    "fp": 11,
+    "fn": 29,
+    "n": 85
+  },
+  "soft": {},
+  "candidates": {
+    "64": {
+      "dice": 0.86747,
+      "tp": 36,
+      "fp": 5,
+      "fn": 6,
+      "n": 85
+    }
+  },
+  "cutoff": 64,
+  "selected": {
+    "dice": 0.86747,
+    "tp": 36,
+    "fp": 5,
+    "fn": 6,
+    "n": 85
+  }
+}

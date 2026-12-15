@@ -1,0 +1,79 @@
+\input{../analysis/full_table}
+
+\paragraph{Overall comparison.} The combined variant obtains the highest measured validation macro Dice, 97.15\%, with mIoU 94.50\%. Its difference from the baseline is +0.08 percentage points. Every result uses the complete 6,020-image synthetic validation set. Selection uses unrounded Dice values; displayed values can tie after rounding. These values do not measure performance on the official competition test set. The comparison uses one training seed and therefore does not establish a statistically stable ranking.
+
+\paragraph{Factorial effects.} Relative to the baseline, context, boundary supervision, and their combination change macro Dice by +0.02, +0.07, and +0.08 percentage points, respectively. The difference-of-differences interaction is -0.01 points. This descriptive interaction is specific to this architecture, optimization recipe, and seed; it is not evidence that the modules interact the same way on unseen domains.
+
+Compared with boundary-only supervision, the combined variant changes macro Dice by +0.008 points and boundary F1 by -0.038 points, while adding 2.62 million parameters. Final model selection follows the predefined validation-Dice rule; the other checkpoints are retained to make this accuracy--cost trade-off inspectable.
+
+\paragraph{Validation resampling.} We use 2,000 paired bootstrap resamples of validation images with replacement~\cite{efron1979bootstrap}. The same image multiplicities are applied to all variants, and global confusion matrices are re-aggregated before computing Dice. Differences from the baseline and 95\% percentile intervals (percentage points) are context: +0.023 [+0.010, +0.044]; boundary: +0.072 [+0.060, +0.092]; combined: +0.080 [+0.069, +0.100]. These are conditional, descriptive intervals for fixed checkpoints. They exclude training-seed and checkpoint-selection uncertainty, do not correct for related-scene correlations, and do not measure cross-domain performance.
+
+\begin{table}[t]
+
+\centering\small
+
+\begin{tabular}{lrrrr}
+
+\toprule
+
+Variant & Other & Buildings & Water & Trees \\
+
+\midrule
+
+Baseline & 95.82 & 98.26 & 99.02 & 95.18 \\
+
+Context & 95.83 & 98.29 & 99.06 & 95.19 \\
+
+Boundary & 95.94 & 98.34 & 99.03 & 95.26 \\
+
+Combined & 95.94 & 98.34 & 99.06 & 95.27 \\
+
+\bottomrule\end{tabular}
+
+\caption{Classwise Dice (\%) on the full synthetic validation set.}
+
+\label{tab:classes}\end{table}
+
+\paragraph{Classwise behaviour.} For the selected variant, trees has the lowest Dice (95.27\%), while water reaches 99.06\%. Water accounts for only about 1.51\% of training pixels and 1.56\% of validation pixels. Its score is reported explicitly because pixel accuracy alone can hide minority-class errors. Boundary F1 measures class-agnostic transitions and should be read alongside semantic class scores.
+
+In the selected model, confusion between other and trees accounts for 73.73\% of all misclassified valid pixels (counting both directions). This identifies an aggregate error concentration; visual examples are used to inspect its appearance rather than establish causality.
+
+\paragraph{Boundary behaviour.} The boundary-only variant changes transition precision by +0.07 points and transition recall by +0.72 points relative to the baseline. Its boundary F1 change is +0.42 points. These measurements use boundaries extracted from semantic predictions, not the auxiliary head output.
+
+\begin{figure*}[t]
+
+\centering
+
+\includegraphics[width=0.96\textwidth]{../docs/figures/full_learning.pdf}
+
+\caption{Full-validation learning curves. Each model has the same epoch budget; checkpoint selection uses macro Dice.}
+
+\label{fig:learning}\end{figure*}
+
+\begin{table}[t]
+
+\centering\small
+
+\begin{tabular}{lrrr}
+
+\toprule
+
+Variant & Params (M) & Time (h) & Best epoch \\
+
+\midrule
+
+Baseline & 7.85 & 6.53 & 40 \\
+
+Context & 10.47 & 6.61 & 39 \\
+
+Boundary & 7.85 & 6.65 & 39 \\
+
+Combined & 10.47 & 6.79 & 39 \\
+
+\bottomrule\end{tabular}
+
+\caption{Model size and measured training plus epoch-validation time on one RTX 4090. Download, checkpoint serialization, and final analysis are excluded.}
+
+\label{tab:cost}\end{table}
+
+\paragraph{Optimization and cost.} The selected model's best checkpoint is at epoch 39 of 40; its final-epoch validation Dice is 97.15\%. Context aggregation adds 2.62 million parameters (33.41\%), whereas the boundary head adds only 33 parameters. Thus a context gain cannot be attributed to receptive field independently of model capacity. Loss magnitudes across boundary and non-boundary variants are not directly comparable because the objectives contain different terms.

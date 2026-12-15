@@ -1,0 +1,11 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-14T14:47:41.326950+00:00",
+  "action": "submitted",
+  "file": "hydro_v5.csv",
+  "sha256": "5842d7804bd8af496c2e654ac9d85b275a3adde18e157a8bed009874db517ef0",
+  "bytes": 44942006,
+  "description": "Scratch U-Net, same two-scale D4, roof and canopy decisions as prior submission. Test-independent water geometry refinement checked on source validation with simulated lake surfaces and on the VAL-only folder for false alarms. No gradient updates, test-set tuning, external pretrained models or target pseudo-labels. Iterative late submission following earlier results. Row-major RLE.",
+  "message": "Successfully submitted to Ground Cover Segmentation Challenge, by Duality AI+Lunate AI",
+  "ref": 59872980
+}

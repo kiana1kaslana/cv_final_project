@@ -1,0 +1,16 @@
+seed: 42
+epochs: 40
+size: 512
+batch_size: 4
+workers: 4
+lr: 0.0003
+weight_decay: 0.01
+warmup_epochs: 3
+boundary_weight: 0.2
+max_train: null
+max_val: null
+model:
+  pretrained: false
+  width: 32
+  context: false
+  boundary: true

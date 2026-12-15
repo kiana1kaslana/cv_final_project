@@ -1,0 +1,1680 @@
+{
+  "selection": {
+    "candidates": [
+      {
+        "variant": "robust_aug",
+        "best_selection_score": 0.9622612127932295,
+        "selected_finetuning_epoch": 12,
+        "checkpoint": "runs/v2_robust_aug/best.pt",
+        "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+      },
+      {
+        "variant": "robust_mixstyle",
+        "best_selection_score": 0.9616315406050786,
+        "selected_finetuning_epoch": 12,
+        "checkpoint": "runs/v2_robust_mixstyle/best.pt",
+        "checkpoint_sha256": "45229135861784b6c5eed9cd2866e1a3db7e75d5113876d2ac922694db82ba36"
+      }
+    ],
+    "selected": {
+      "variant": "robust_aug",
+      "best_selection_score": 0.9622612127932295,
+      "selected_finetuning_epoch": 12,
+      "checkpoint": "runs/v2_robust_aug/best.pt",
+      "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+    },
+    "basis": "fixed source-only clean/corruption validation; no official scores used",
+    "official_test_access_not_used_for_training_or_selection": true
+  },
+  "rows": [
+    {
+      "variant": "baseline",
+      "epoch": 0,
+      "validation": {
+        "clean": {
+          "loss": 0.14941913657821715,
+          "ce": 0.09091899765189737,
+          "dice_loss": 0.06917550849417846,
+          "boundary_loss": 0.3468594066798687,
+          "miou": 0.9458505141852841,
+          "macro_dice": 0.9719329675349724,
+          "pixel_accuracy": 0.9651345643549123,
+          "per_class": {
+            "other": {
+              "iou": 0.9238509399057606,
+              "dice": 0.9604184198917357,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9680785911417441,
+              "dice": 0.9837804196428267,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9813743940690048,
+              "dice": 0.9905996534593621,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.9100981316246268,
+              "dice": 0.952933377145965,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              39552943,
+              315811,
+              9442,
+              1754169
+            ],
+            [
+              350717,
+              27449033,
+              339,
+              130976
+            ],
+            [
+              9501,
+              295,
+              1548756,
+              5593
+            ],
+            [
+              820539,
+              106966,
+              4224,
+              28572509
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.959723152397019,
+          "boundary_precision": 0.9963546187272483,
+          "boundary_recall": 0.9256897158852225,
+          "boundary_tolerance_pixels": 2
+        },
+        "grayscale": {
+          "loss": 0.7284745859603087,
+          "ce": 0.7876948568349084,
+          "dice_loss": 0.3466664378841718,
+          "boundary_loss": 0.806469696884354,
+          "miou": 0.5860628996547621,
+          "macro_dice": 0.6804282939333794,
+          "pixel_accuracy": 0.8530776047928302,
+          "per_class": {
+            "other": {
+              "iou": 0.7251189760423458,
+              "dice": 0.8406596717240522,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.7537863508527165,
+              "dice": 0.8596102375710868,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.07410751241557378,
+              "dice": 0.13798900307272308,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.7912387593084123,
+              "dice": 0.8834542633656558,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              34210262,
+              3596867,
+              8171,
+              3817065
+            ],
+            [
+              2723572,
+              24719154,
+              63,
+              488276
+            ],
+            [
+              692115,
+              693136,
+              116558,
+              62336
+            ],
+            [
+              2130774,
+              572248,
+              444,
+              26800772
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.8067234421144986,
+          "boundary_precision": 0.8688996674131061,
+          "boundary_recall": 0.7528513368616246,
+          "boundary_tolerance_pixels": 2
+        },
+        "low_contrast": {
+          "loss": 0.19175541393148401,
+          "ce": 0.12870820852306983,
+          "dice_loss": 0.0860143390794595,
+          "boundary_loss": 0.4219706980511546,
+          "miou": 0.9218731828943971,
+          "macro_dice": 0.9590989172386643,
+          "pixel_accuracy": 0.9527002360575577,
+          "per_class": {
+            "other": {
+              "iou": 0.8981562180151265,
+              "dice": 0.9463459429638673,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9505413148446535,
+              "dice": 0.974643610581873,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9521423031141291,
+              "dice": 0.9754845244583212,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8866528956036792,
+              "dice": 0.9399215909505957,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38935584,
+              467249,
+              12090,
+              2217442
+            ],
+            [
+              612762,
+              27135428,
+              806,
+              182069
+            ],
+            [
+              48073,
+              1766,
+              1506212,
+              8094
+            ],
+            [
+              1057370,
+              147262,
+              4878,
+              28294728
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.937991838352789,
+          "boundary_precision": 0.9864612636259332,
+          "boundary_recall": 0.8940623986294173,
+          "boundary_tolerance_pixels": 2
+        },
+        "dark": {
+          "loss": 0.19420770183205605,
+          "ce": 0.1316194050014019,
+          "dice_loss": 0.08527644040683906,
+          "boundary_loss": 0.428798893156151,
+          "miou": 0.9218229086684189,
+          "macro_dice": 0.9589001559438477,
+          "pixel_accuracy": 0.9495362167429101,
+          "per_class": {
+            "other": {
+              "iou": 0.8925660406636399,
+              "dice": 0.9432337064979314,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9491806293755632,
+              "dice": 0.9739278290279761,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9695421227170152,
+              "dice": 0.9845355542632581,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8760028419174571,
+              "dice": 0.9339035339862248,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38757473,
+              399308,
+              15863,
+              2459721
+            ],
+            [
+              646801,
+              27027422,
+              381,
+              256461
+            ],
+            [
+              19295,
+              491,
+              1537242,
+              7117
+            ],
+            [
+              1124066,
+              143613,
+              5145,
+              28231414
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9226105841966041,
+          "boundary_precision": 0.9856035870712428,
+          "boundary_recall": 0.8671860179337398,
+          "boundary_tolerance_pixels": 2
+        },
+        "low_resolution": {
+          "loss": 0.2480145312535266,
+          "ce": 0.17446283375223479,
+          "dice_loss": 0.10031519085168839,
+          "boundary_loss": 0.5531275778387984,
+          "miou": 0.8965423149189609,
+          "macro_dice": 0.9448951270494135,
+          "pixel_accuracy": 0.9323974218769168,
+          "per_class": {
+            "other": {
+              "iou": 0.8600435923844835,
+              "dice": 0.924756383028583,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9091598617986428,
+              "dice": 0.9524187890081789,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9626394225553591,
+              "dice": 0.9809641154583568,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.854326382937358,
+              "dice": 0.9214412207025352,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              37656761,
+              1234053,
+              12730,
+              2728821
+            ],
+            [
+              794933,
+              26900342,
+              705,
+              235085
+            ],
+            [
+              26960,
+              2624,
+              1526234,
+              8327
+            ],
+            [
+              1330454,
+              420390,
+              7888,
+              27745506
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9133513199875015,
+          "boundary_precision": 0.9841660354602403,
+          "boundary_recall": 0.8520433636154385,
+          "boundary_tolerance_pixels": 2
+        }
+      },
+      "clean": 0.9719329675349724,
+      "stress": 0.8858306235413262,
+      "selection_score": 0.9288817955381493
+    },
+    {
+      "variant": "robust_aug",
+      "epoch": 12,
+      "validation": {
+        "clean": {
+          "loss": 0.15924671556179723,
+          "ce": 0.09776180035745104,
+          "dice_loss": 0.073223356778423,
+          "boundary_loss": 0.3687706757336855,
+          "miou": 0.9412438856848828,
+          "macro_dice": 0.9694708661480153,
+          "pixel_accuracy": 0.9621781434067972,
+          "per_class": {
+            "other": {
+              "iou": 0.9176245518082559,
+              "dice": 0.9570429737593489,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9634438283907475,
+              "dice": 0.9813816055847067,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.979240269548704,
+              "dice": 0.9895112630989317,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.9046668929918239,
+              "dice": 0.9499476221490739,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              39349866,
+              371951,
+              11234,
+              1899314
+            ],
+            [
+              403987,
+              27385728,
+              411,
+              140939
+            ],
+            [
+              10334,
+              360,
+              1547465,
+              5986
+            ],
+            [
+              835630,
+              121455,
+              4481,
+              28542672
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9515747939324718,
+          "boundary_precision": 0.9952778039061723,
+          "boundary_recall": 0.9115483736613837,
+          "boundary_tolerance_pixels": 2
+        },
+        "grayscale": {
+          "loss": 0.22771720696861544,
+          "ce": 0.1556774415075779,
+          "dice_loss": 0.10101337420443694,
+          "boundary_loss": 0.4968589873363574,
+          "miou": 0.9001587166560401,
+          "macro_dice": 0.9470969535695659,
+          "pixel_accuracy": 0.9392578766319156,
+          "per_class": {
+            "other": {
+              "iou": 0.8709516305567683,
+              "dice": 0.9310252775456153,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9338656203555806,
+              "dice": 0.9658019776822656,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.936163857425023,
+              "dice": 0.9670295763810636,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8596537582867884,
+              "dice": 0.924530982669319,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38166811,
+              681198,
+              33213,
+              2751143
+            ],
+            [
+              786143,
+              26903518,
+              1301,
+              240103
+            ],
+            [
+              46461,
+              2079,
+              1504376,
+              11229
+            ],
+            [
+              1356995,
+              194426,
+              8299,
+              27944518
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9039649603655807,
+          "boundary_precision": 0.9777121030366417,
+          "boundary_recall": 0.8405627570240233,
+          "boundary_tolerance_pixels": 2
+        },
+        "low_contrast": {
+          "loss": 0.18712646390000978,
+          "ce": 0.12074361415579915,
+          "dice_loss": 0.08383805491030216,
+          "boundary_loss": 0.42417813775440055,
+          "miou": 0.9253947836896173,
+          "macro_dice": 0.9609346096769472,
+          "pixel_accuracy": 0.9530104957961952,
+          "per_class": {
+            "other": {
+              "iou": 0.8984874795236439,
+              "dice": 0.9465297919679582,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9518712642042689,
+              "dice": 0.9753422591549079,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9650096385238569,
+              "dice": 0.9821932876103202,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8862107525066989,
+              "dice": 0.9396730999746027,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38870448,
+              487849,
+              16699,
+              2257369
+            ],
+            [
+              562609,
+              27187526,
+              822,
+              180108
+            ],
+            [
+              24644,
+              587,
+              1531837,
+              7077
+            ],
+            [
+              1042474,
+              142687,
+              5714,
+              28313363
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9326713345088377,
+          "boundary_precision": 0.990036180592584,
+          "boundary_recall": 0.8815900903739154,
+          "boundary_tolerance_pixels": 2
+        },
+        "dark": {
+          "loss": 0.19073112417633334,
+          "ce": 0.12555499180840948,
+          "dice_loss": 0.08519610948860645,
+          "boundary_loss": 0.4267778554931283,
+          "miou": 0.9243326285502926,
+          "macro_dice": 0.9602558888338659,
+          "pixel_accuracy": 0.9507709256912623,
+          "per_class": {
+            "other": {
+              "iou": 0.8947597008407162,
+              "dice": 0.9444571788641124,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9505627981790464,
+              "dice": 0.9746549037707959,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9732341693440061,
+              "dice": 0.9864355528239752,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8787738458374018,
+              "dice": 0.9354759198765801,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38706256,
+              465820,
+              16263,
+              2444026
+            ],
+            [
+              556920,
+              27148891,
+              664,
+              224590
+            ],
+            [
+              12856,
+              470,
+              1544000,
+              6819
+            ],
+            [
+              1056687,
+              163505,
+              5391,
+              28278655
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9218132650860567,
+          "boundary_precision": 0.9882708901278442,
+          "boundary_recall": 0.8637305267808517,
+          "boundary_tolerance_pixels": 2
+        },
+        "low_resolution": {
+          "loss": 0.22269698232412338,
+          "ce": 0.14871129804911712,
+          "dice_loss": 0.095476350436608,
+          "boundary_loss": 0.5030157898242275,
+          "miou": 0.9091398215342594,
+          "macro_dice": 0.9519187856733958,
+          "pixel_accuracy": 0.9406923931699412,
+          "per_class": {
+            "other": {
+              "iou": 0.8742468412241834,
+              "dice": 0.9329046974977535,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9288316244207784,
+              "dice": 0.9631028573577057,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.967354500252107,
+              "dice": 0.9834063968930309,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8661263202399687,
+              "dice": 0.928261190945093,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38159127,
+              839295,
+              16160,
+              2617783
+            ],
+            [
+              761852,
+              26947460,
+              819,
+              220934
+            ],
+            [
+              17773,
+              1356,
+              1536750,
+              8266
+            ],
+            [
+              1236011,
+              240496,
+              7487,
+              28020244
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9160391424872754,
+          "boundary_precision": 0.9887405106553342,
+          "boundary_recall": 0.8532968479886418,
+          "boundary_tolerance_pixels": 2
+        }
+      },
+      "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+      "clean": 0.9694708661480153,
+      "stress": 0.9550515594384437,
+      "selection_score": 0.9622612127932295
+    },
+    {
+      "variant": "robust_mixstyle",
+      "epoch": 12,
+      "validation": {
+        "clean": {
+          "loss": 0.16139994639282426,
+          "ce": 0.09946651946908484,
+          "dice_loss": 0.07402803935110569,
+          "boundary_loss": 0.3732633286466201,
+          "miou": 0.9402602996452093,
+          "macro_dice": 0.9689417725988775,
+          "pixel_accuracy": 0.9614948306655272,
+          "per_class": {
+            "other": {
+              "iou": 0.9161882557513923,
+              "dice": 0.9562612159859301,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9623081871020939,
+              "dice": 0.9807921033272715,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9790829022133113,
+              "dice": 0.9894309138018947,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.9034618535140398,
+              "dice": 0.9492828572804135,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              39322679,
+              382143,
+              11475,
+              1916068
+            ],
+            [
+              422634,
+              27365743,
+              382,
+              142306
+            ],
+            [
+              10320,
+              316,
+              1547512,
+              5997
+            ],
+            [
+              854549,
+              124084,
+              4571,
+              28521034
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9505324451574415,
+          "boundary_precision": 0.9948543576515547,
+          "boundary_recall": 0.9099912809032018,
+          "boundary_tolerance_pixels": 2
+        },
+        "grayscale": {
+          "loss": 0.2300141528248787,
+          "ce": 0.15759844558003047,
+          "dice_loss": 0.10234937133888404,
+          "boundary_loss": 0.5002012134840091,
+          "miou": 0.8986364665023865,
+          "macro_dice": 0.9462577414213386,
+          "pixel_accuracy": 0.9385305221520753,
+          "per_class": {
+            "other": {
+              "iou": 0.8694713763971756,
+              "dice": 0.9301788595156896,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9326940084762964,
+              "dice": 0.9651750400071005,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.933794287414497,
+              "dice": 0.965763828646934,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.858586193721577,
+              "dice": 0.9239132375156299,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38116114,
+              693137,
+              32655,
+              2790459
+            ],
+            [
+              802547,
+              26881687,
+              1353,
+              245478
+            ],
+            [
+              50766,
+              2129,
+              1500162,
+              11088
+            ],
+            [
+              1352584,
+              195219,
+              8370,
+              27948065
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.902073557657646,
+          "boundary_precision": 0.9764052300766816,
+          "boundary_recall": 0.8382586901809083,
+          "boundary_tolerance_pixels": 2
+        },
+        "low_contrast": {
+          "loss": 0.19028472295030951,
+          "ce": 0.12335587300670643,
+          "dice_loss": 0.08507366850972176,
+          "boundary_loss": 0.43034974702944356,
+          "miou": 0.9241019800519377,
+          "macro_dice": 0.9602197323491973,
+          "pixel_accuracy": 0.9519567832887995,
+          "per_class": {
+            "other": {
+              "iou": 0.8963525900444229,
+              "dice": 0.9453438086884733,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9502454672767753,
+              "dice": 0.9744880664726274,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.965578994263795,
+              "dice": 0.9824881086760405,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8842308686227571,
+              "dice": 0.9385589455596478,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38813824,
+              495477,
+              18517,
+              2304547
+            ],
+            [
+              592564,
+              27151416,
+              741,
+              186344
+            ],
+            [
+              21839,
+              663,
+              1534502,
+              7141
+            ],
+            [
+              1055192,
+              145850,
+              5801,
+              28297395
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9300224289006869,
+          "boundary_precision": 0.9891208979605856,
+          "boundary_recall": 0.8775878875549867,
+          "boundary_tolerance_pixels": 2
+        },
+        "dark": {
+          "loss": 0.1930872037385901,
+          "ce": 0.12758813270678124,
+          "dice_loss": 0.08605283436675866,
+          "boundary_loss": 0.4313335974390308,
+          "miou": 0.9231423160397652,
+          "macro_dice": 0.9596038741786495,
+          "pixel_accuracy": 0.949977598038505,
+          "per_class": {
+            "other": {
+              "iou": 0.8932011233135306,
+              "dice": 0.9435882034025275,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9493554551917469,
+              "dice": 0.9740198511906227,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9727192405324944,
+              "dice": 0.9861709872814229,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8772934451212887,
+              "dice": 0.9346364548400246,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38684613,
+              461907,
+              16634,
+              2469211
+            ],
+            [
+              588111,
+              27109689,
+              513,
+              232752
+            ],
+            [
+              13591,
+              356,
+              1543507,
+              6691
+            ],
+            [
+              1076014,
+              162561,
+              5504,
+              28260159
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.9205055572465829,
+          "boundary_precision": 0.9876134511592226,
+          "boundary_recall": 0.8619373016875848,
+          "boundary_tolerance_pixels": 2
+        },
+        "low_resolution": {
+          "loss": 0.22495338677739105,
+          "ce": 0.1506784218363464,
+          "dice_loss": 0.09634939519067605,
+          "boundary_loss": 0.5071973856538534,
+          "miou": 0.9078462324551165,
+          "macro_dice": 0.9512038864959342,
+          "pixel_accuracy": 0.9398863657559265,
+          "per_class": {
+            "other": {
+              "iou": 0.8728274740291071,
+              "dice": 0.9320959737432193,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9272660483721054,
+              "dice": 0.9622605546912787,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9664935480055069,
+              "dice": 0.9829613211655454,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8647978594137467,
+              "dice": 0.9274976963836938,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38146072,
+              832719,
+              17025,
+              2636549
+            ],
+            [
+              801707,
+              26901200,
+              814,
+              227344
+            ],
+            [
+              18237,
+              1463,
+              1536025,
+              8420
+            ],
+            [
+              1251714,
+              246060,
+              7292,
+              27999172
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent",
+          "boundary_f1": 0.914353436697207,
+          "boundary_precision": 0.9878656222185805,
+          "boundary_recall": 0.8510243196001411,
+          "boundary_tolerance_pixels": 2
+        }
+      },
+      "checkpoint_sha256": "45229135861784b6c5eed9cd2866e1a3db7e75d5113876d2ac922694db82ba36",
+      "clean": 0.9689417725988775,
+      "stress": 0.9543213086112798,
+      "selection_score": 0.9616315406050786
+    }
+  ],
+  "full_validation": {
+    "loss": 0.15938224532081438,
+    "ce": 0.0995548644236156,
+    "dice_loss": 0.06989227046206148,
+    "boundary_loss": 0.3732933822066285,
+    "miou": 0.9402759887827468,
+    "macro_dice": 0.9689563220932041,
+    "pixel_accuracy": 0.9614625993464284,
+    "per_class": {
+      "other": {
+        "iou": 0.915695952899037,
+        "dice": 0.9559929920124407,
+        "support_pixels": 649523733
+      },
+      "buildings": {
+        "iou": 0.9627984827116252,
+        "dice": 0.9810466955135504,
+        "support_pixels": 431370517
+      },
+      "water": {
+        "iou": 0.9781997905684197,
+        "dice": 0.9889797736631464,
+        "support_pixels": 24546675
+      },
+      "trees": {
+        "iou": 0.9044097289519051,
+        "dice": 0.949805827183679,
+        "support_pixels": 472333963
+      }
+    },
+    "confusion_matrix": [
+      [
+        613179468,
+        5801378,
+        183245,
+        30359642
+      ],
+      [
+        6345470,
+        422745190,
+        8989,
+        2270868
+      ],
+      [
+        178695,
+        6811,
+        24266346,
+        94823
+      ],
+      [
+        13584272,
+        1900912,
+        68238,
+        456780541
+      ]
+    ],
+    "absent_class_policy": "exclude only when both prediction and truth are absent",
+    "boundary_f1": 0.9514860094793143,
+    "boundary_precision": 0.9953758848177636,
+    "boundary_recall": 0.9113032151033611,
+    "boundary_tolerance_pixels": 2,
+    "samples": 6020,
+    "split": "synthetic_validation",
+    "checkpoint_epoch": 12,
+    "resolution": 512,
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+    "validation_manifest_sha256": "1bcca2704d0a02096cbc84c3689e56dabde46435b73d57e08b6d70bd32fbf709",
+    "evaluation_source_sha256": "08e3f4fafe95f0683aade9f0d08e0379334c312824861d54901d45baf3350eeb",
+    "official_kaggle_score": false
+  },
+  "official": {
+    "ref": 59712766,
+    "file_name": "robust_selected_v2.csv",
+    "date": "2026-12-11T17:46:05.257000",
+    "description": "Course model trained without external pretrained weights. Continue our own scratch U-Net on the original 24,080 SyntheWorld training images with appearance augmentation. Epoch 12 selected among two fixed 12-epoch variants using source-only clean/corruption validation. No target training or pseudo-labels. FP32 tile 512/overlap 128, no TTA. Reference C-order RLE, absent classes one space. Compare learning gain with prior C-order baseline, not the F-order diagnostic.",
+    "error_description": "",
+    "public_score": "0.46405",
+    "private_score": "0.49317",
+    "status": "COMPLETE",
+    "url": "/submissions/59712766/59712766.raw",
+    "bytes": 99640533,
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+    "csv_sha256": "0c12ee015e6420672f729db955b166f6c2e56736395887f27e49f047330263ea"
+  },
+  "encoding_diagnostic": {
+    "controlled_comparison": "Identical frozen epoch-39 model masks for all 946 images; only serialization order differs",
+    "F": {
+      "submission_ref": 59704024,
+      "public_score": 0.24786,
+      "private_score": 0.24979
+    },
+    "C": {
+      "submission_ref": 59705159,
+      "public_score": 0.42751,
+      "private_score": 0.4381
+    },
+    "masks_changed": false,
+    "training_gain": false,
+    "order_for_subsequent_submissions": "C",
+    "basis": "Downloaded official reference uses mask.flatten() (C), also used in published second-place solution. The single diagnostic is consistent with that implementation.",
+    "unresolved_documentation_conflict": "Evaluation prose says column-major F; no authoritative organizer clarification received.",
+    "checkpoint_selection_uses_official_scores": false,
+    "further_encoding_search_planned": false
+  },
+  "tta": {
+    "validation": {
+      "identity": {
+        "clean": {
+          "miou": 0.9412447999167738,
+          "macro_dice": 0.9694714225283823,
+          "pixel_accuracy": 0.9621801209126581,
+          "per_class": {
+            "other": {
+              "iou": 0.9176266042707516,
+              "dice": 0.9570440900507979,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9634480729303432,
+              "dice": 0.9813838076119299,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9792313708813948,
+              "dice": 0.9895067199195835,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.9046731515846055,
+              "dice": 0.9499510725312179,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              39349542,
+              371966,
+              11230,
+              1899627
+            ],
+            [
+              403923,
+              27385734,
+              411,
+              140997
+            ],
+            [
+              10351,
+              359,
+              1547448,
+              5987
+            ],
+            [
+              835228,
+              121322,
+              4482,
+              28543206
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "grayscale": {
+          "miou": 0.9001766673400036,
+          "macro_dice": 0.9471065224603391,
+          "pixel_accuracy": 0.9392588405418076,
+          "per_class": {
+            "other": {
+              "iou": 0.8709521036244312,
+              "dice": 0.9310255478344017,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9338686380397605,
+              "dice": 0.9658035914852662,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9362333433109077,
+              "dice": 0.9670666467399776,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8596525843849148,
+              "dice": 0.9245303037817112,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38166209,
+              681354,
+              33203,
+              2751599
+            ],
+            [
+              785900,
+              26903717,
+              1290,
+              240158
+            ],
+            [
+              46357,
+              2083,
+              1504468,
+              11237
+            ],
+            [
+              1356627,
+              194386,
+              8299,
+              27944926
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "low_contrast": {
+          "miou": 0.925366564906123,
+          "macro_dice": 0.9609195490144483,
+          "pixel_accuracy": 0.9530001412177678,
+          "per_class": {
+            "other": {
+              "iou": 0.8984634708204111,
+              "dice": 0.9465164693763054,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9518629834308304,
+              "dice": 0.9753379120472083,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9649478678120986,
+              "dice": 0.9821612915222373,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.886191937561152,
+              "dice": 0.9396625231120423,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38868961,
+              488119,
+              16725,
+              2258560
+            ],
+            [
+              562530,
+              27187477,
+              820,
+              180238
+            ],
+            [
+              24711,
+              596,
+              1531765,
+              7073
+            ],
+            [
+              1041987,
+              142605,
+              5717,
+              28313929
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "dark": {
+          "miou": 0.9243522044635867,
+          "macro_dice": 0.9602664498770024,
+          "pixel_accuracy": 0.9507800977410593,
+          "per_class": {
+            "other": {
+              "iou": 0.894775693632131,
+              "dice": 0.9444660881382944,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9505731340729189,
+              "dice": 0.974660336972921,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9732633905243127,
+              "dice": 0.9864505622492782,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8787965996249842,
+              "dice": 0.9354888121475159,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38706028,
+              465768,
+              16252,
+              2444317
+            ],
+            [
+              556789,
+              27149017,
+              662,
+              224597
+            ],
+            [
+              12827,
+              467,
+              1544023,
+              6828
+            ],
+            [
+              1055819,
+              163382,
+              5380,
+              28279657
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "low_resolution": {
+          "miou": 0.9091341893819642,
+          "macro_dice": 0.9519157726784706,
+          "pixel_accuracy": 0.9406906740316803,
+          "per_class": {
+            "other": {
+              "iou": 0.87423568966361,
+              "dice": 0.932898348361426,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9288385972007976,
+              "dice": 0.9631066057561921,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.967335615830433,
+              "dice": 0.9833966386280365,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8661268548330163,
+              "dice": 0.9282614979682274,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38157933,
+              839479,
+              16163,
+              2618790
+            ],
+            [
+              761653,
+              26947379,
+              823,
+              221210
+            ],
+            [
+              17795,
+              1360,
+              1536720,
+              8270
+            ],
+            [
+              1235379,
+              240003,
+              7480,
+              28021376
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        }
+      },
+      "d4": {
+        "clean": {
+          "miou": 0.9449167847005072,
+          "macro_dice": 0.9714296494736694,
+          "pixel_accuracy": 0.9644295785468955,
+          "per_class": {
+            "other": {
+              "iou": 0.92221616642992,
+              "dice": 0.959534294358503,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9672709724264166,
+              "dice": 0.9833632336204221,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9814490928520887,
+              "dice": 0.990637706911153,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.9087309070936037,
+              "dice": 0.9521833630045996,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              39427007,
+              328946,
+              9934,
+              1866478
+            ],
+            [
+              355480,
+              27443738,
+              294,
+              131553
+            ],
+            [
+              8880,
+              284,
+              1549344,
+              5637
+            ],
+            [
+              755732,
+              112042,
+              4256,
+              28632208
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "grayscale": {
+          "miou": 0.9102965153649222,
+          "macro_dice": 0.9526699377064196,
+          "pixel_accuracy": 0.9445690101995877,
+          "per_class": {
+            "other": {
+              "iou": 0.8812430691008919,
+              "dice": 0.9368731596412653,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9432238219024862,
+              "dice": 0.9707824814323612,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9486531506670818,
+              "dice": 0.9736500827172139,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8680660197892286,
+              "dice": 0.9293740270348383,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38366609,
+              557491,
+              23869,
+              2684396
+            ],
+            [
+              679548,
+              27034136,
+              576,
+              216805
+            ],
+            [
+              38985,
+              971,
+              1514317,
+              9872
+            ],
+            [
+              1186022,
+              171895,
+              7691,
+              28138630
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "low_contrast": {
+          "miou": 0.9318984827701514,
+          "macro_dice": 0.9644300209854939,
+          "pixel_accuracy": 0.9564777293637748,
+          "per_class": {
+            "other": {
+              "iou": 0.9055081295970722,
+              "dice": 0.9504111953471914,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9578331456381971,
+              "dice": 0.9784624882586418,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9723039975453724,
+              "dice": 0.9859575387520907,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8919486582999635,
+              "dice": 0.9428888615840519,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38996365,
+              410539,
+              14028,
+              2211433
+            ],
+            [
+              491637,
+              27272841,
+              320,
+              166267
+            ],
+            [
+              17182,
+              436,
+              1540078,
+              6449
+            ],
+            [
+              924542,
+              131438,
+              5454,
+              28442804
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "dark": {
+          "miou": 0.9292519542445407,
+          "macro_dice": 0.9629323601126155,
+          "pixel_accuracy": 0.9538836987861881,
+          "per_class": {
+            "other": {
+              "iou": 0.9010131065110197,
+              "dice": 0.9479293997763889,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9555906509382627,
+              "dice": 0.9772910813209142,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9760351128143718,
+              "dice": 0.9878722361610791,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8843689467145084,
+              "dice": 0.9386367231920797,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38817398,
+              404948,
+              14432,
+              2395587
+            ],
+            [
+              495517,
+              27222941,
+              404,
+              212203
+            ],
+            [
+              11051,
+              530,
+              1546187,
+              6377
+            ],
+            [
+              943013,
+              151535,
+              5170,
+              28404520
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        },
+        "low_resolution": {
+          "miou": 0.9149155192617333,
+          "macro_dice": 0.9550974723451244,
+          "pixel_accuracy": 0.9442459811391851,
+          "per_class": {
+            "other": {
+              "iou": 0.8810725665602027,
+              "dice": 0.9367767966244533,
+              "support_pixels": 41632365
+            },
+            "buildings": {
+              "iou": 0.9355151127388925,
+              "dice": 0.9666833460319219,
+              "support_pixels": 27931065
+            },
+            "water": {
+              "iou": 0.9714154554918886,
+              "dice": 0.9855004969000919,
+              "support_pixels": 1564145
+            },
+            "trees": {
+              "iou": 0.8716589422559492,
+              "dice": 0.9314292498240311,
+              "support_pixels": 29504238
+            }
+          },
+          "confusion_matrix": [
+            [
+              38282129,
+              761893,
+              13788,
+              2574555
+            ],
+            [
+              674631,
+              27056186,
+              656,
+              199592
+            ],
+            [
+              15477,
+              569,
+              1540526,
+              7573
+            ],
+            [
+              1126989,
+              227637,
+              7268,
+              28142344
+            ]
+          ],
+          "absent_class_policy": "exclude only when both prediction and truth are absent"
+        }
+      }
+    },
+    "scores": {
+      "identity": {
+        "clean_macro_dice": 0.9694714225283823,
+        "stress_macro_dice": 0.955052073507565,
+        "selection_score": 0.9622617480179736
+      },
+      "d4": {
+        "clean_macro_dice": 0.9714296494736694,
+        "stress_macro_dice": 0.9587824477874134,
+        "selection_score": 0.9651060486305414
+      }
+    },
+    "selected": "d4",
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+    "plan_sha256": "f3155c9328af189a5fc38873a1ca15525bc95071e0b50854043ac83da18f0a8e",
+    "source_sha256": {
+      "evaluate_tta.py": "a8e0467bfdd7a045182c5d0fa28b45b573636124b2445276b868b943641443c2",
+      "segmentation/tta.py": "ac4b6eace71a00f7d6d174d606e788655c1ce3bbed39271ee50bf27cfc110a8c"
+    },
+    "precision": "FP32, TF32 disabled",
+    "samples": 384,
+    "seconds": 110.99019083200074,
+    "official_test_data_used": false,
+    "official_scores_used_for_selection": false
+  },
+  "official_d4": {
+    "ref": 59713235,
+    "file_name": "robust_d4_v2.csv",
+    "date": "2026-12-11T17:58:45.817000",
+    "description": "Same source-trained robust U-Net checkpoint as prior 0.46405/0.49317 result. One fixed D4 inference candidate (8 rotations/reflections, inverse-transform probability average) selected by paired clean/stressed source validation: 0.96226175 to 0.96510605. No additional training, external weights, target pseudo-labels, scale or threshold search. FP32, TF32 disabled, tile 512/overlap 128, C-order RLE. Iterative follow-up after earlier official feedback.",
+    "error_description": "",
+    "public_score": "0.51390",
+    "private_score": "0.53034",
+    "status": "COMPLETE",
+    "url": "/submissions/59713235/59713235.raw",
+    "bytes": 84175093,
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+    "csv_sha256": "c1e8d802dc6e3546ba28c4e1a07307bf9d93ab52cd873052b9db3798d332c28f"
+  }
+}

@@ -1,0 +1,75 @@
+第1页
+Notes
+20 秒。我们研究在禁止使用预训练权重的条件下，如何把航拍图像分成四种地物，并用对照实验检查上下文和边界监督的作用。
+Sources
+封面图：课程指定数据集验证样本 512-1/0000000004-1，CC BY-NC 4.0。https://huggingface.co/datasets/emiliiia/SyntheWorld-Ground-Cover-4Class
+
+第2页
+Notes
+40 秒。语义分割要回答每个位置是什么类别。彩色掩码仅用于展示，实际训练读的是单通道整数标签。强调掩码必须用最近邻缩放。
+Sources
+课程指定 SyntheWorld 四类数据集，本项目审计与训练日志
+
+第3页
+Notes
+45 秒。像素比例来自全量审计，分母排除 255。水体很少，模型即使漏掉水体也可能保持较高像素准确率。完全重复检查通过不等于排除了所有相邻场景相关性。
+Sources
+data/syntheworld/audit.json，class_pixels 数组，按各划分有效像素总数归一化
+
+第4页
+Notes
+45 秒。训练集用于梯度，验证集用于选择检查点。官方测试集在模型和推理方案固定后使用。下载底模这一步不需要，因为课程明确禁止预训练模型。
+Sources
+课程指定 SyntheWorld 四类数据集，本项目审计与训练日志
+
+第5页
+Notes
+45 秒。编码器扩大感受野，解码器恢复分辨率。跳跃连接带回较高分辨率的细节。该实现参考 U-Net 结构，并使用 GroupNorm 适应较小 batch。
+Sources
+segmentation/model.py
+Ronneberger et al., U-Net, MICCAI 2015. https://arxiv.org/abs/1505.04597
+
+第6页
+Notes
+50 秒。上下文模块增加参数，报告要同时给出参数量，不能把差异只归因于感受野。边界标签直接从已有标注生成，不额外人工标注。0.2 项只在边界变体启用，效果必须通过实验验证。
+Sources
+segmentation/model.py，segmentation/losses.py
+Chen et al., DeepLab. https://arxiv.org/abs/1606.00915
+
+第7页
+Notes
+45 秒。四组使用完整训练与验证划分，统一种子和40轮预算。分别按最佳验证 Dice 选择检查点，模块效果与参数量、训练代价一起讨论。
+Sources
+configs/*.yaml，runs/full_*/config.json，evaluation/metrics.json
+
+第8页
+Notes
+55 秒。最高验证 Dice 来自组合模型，相对基线差 0.080 个百分点。对固定检查点做2,000次配对图像重采样，差值95%百分位区间为 [0.069, 0.100] 个百分点。这个区间不包含训练种子、选模或相关场景的不确定性，不能证明跨种子稳定优势。边界 F1 和语义质量分别解读。
+Sources
+analysis/full_results.json，evaluate.py 全局有效像素混淆矩阵，边界容差为 2 像素
+analysis/paired_bootstrap.json，固定检查点的条件性描述区间
+
+第9页
+Notes
+65 秒。第一次官方评测后开展这轮后续实验。原检查点在干净源验证集上很高，但灰度验证只有约68%。增强组检验外观变化是否有帮助，第二组只额外加入MixStyle。选模规则在这两组训练前确定，测试图和分数不进入训练或检查点排序。
+Sources
+analysis/improvement_v2/experiment_plan.json
+segmentation/robustness.py，train_robust.py
+Zhou et al., Domain Generalization with MixStyle, ICLR 2021. https://github.com/KaiyangZhou/mixstyle-release
+
+第10页
+Notes
+65 秒。每行使用相同的384张图，扰动不会改变语义标签。选模分数为干净Dice与四种扰动平均Dice各占一半，同时限制干净Dice回退不超过1.5个百分点。表内选模与最终全量验证的样本数不同，不能混为一谈。鲁棒性改善是否转化为跨来源性能，下一页由官方评分检验。
+Sources
+analysis/improvement_v2/results.json
+runs/robust_study_v2/selection.json，full_validation/metrics.json
+
+第11页及最新官方成绩图（合计 80 秒）
+阶段展示的第 11 页讲到 D4。此处展示配套的《官方成绩对比》，说明完整的八次有效提交。
+
+第一次提交按文字说明使用列优先编码，公榜只得 0.24786。同一批掩码按参考脚本改为行优先后，公榜达到 0.42751。外观增强和旋转翻转平均让公榜再到 0.51390。随后保持权重不变，使用独立验证图检查屋顶和树冠。屋顶要有一块连片的高置信区域才能保留，树冠判断则结合局部颜色和纹理。验证图中水体样本不足，所以我们在源域验证图上模拟湖泊和河道，检验模型对水面大小和形状的敏感性。最后加入边缘和窄水面处理，公榜 0.60643，私榜 0.60868。上一版私榜更高 0.00035。验证图的近似目视标注和人工生成水面都有误差，官方结果单独报告。
+
+第12页（45 秒）
+源域验证 Dice 超过 97%，跨数据来源后的实际表现却低得多。我们把编码修正、继续训练和推理改动分开记录。最后一轮把几种处理一起提交，不能把总分提升全归给其中一项。后续应使用独立场景的像素级真值和多个随机种子复核结果。以上实验按实际发生顺序报告，测试图没有参与训练。
+
+证据见最终论文表 5，analysis/final_verified.json 和各轮 API 回执。

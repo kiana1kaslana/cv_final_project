@@ -1,0 +1,14 @@
+{
+  "ref": 59712766,
+  "file_name": "robust_selected_v2.csv",
+  "date": "2026-12-11T17:46:05.257000",
+  "description": "Course model trained without external pretrained weights. Continue our own scratch U-Net on the original 24,080 SyntheWorld training images with appearance augmentation. Epoch 12 selected among two fixed 12-epoch variants using source-only clean/corruption validation. No target training or pseudo-labels. FP32 tile 512/overlap 128, no TTA. Reference C-order RLE, absent classes one space. Compare learning gain with prior C-order baseline, not the F-order diagnostic.",
+  "error_description": "",
+  "public_score": "0.46405",
+  "private_score": "0.49317",
+  "status": "COMPLETE",
+  "url": "/submissions/59712766/59712766.raw",
+  "bytes": 99640533,
+  "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+  "csv_sha256": "0c12ee015e6420672f729db955b166f6c2e56736395887f27e49f047330263ea"
+}

@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "options": "baseline",
+    "channels": 0.7327,
+    "lakes": 0.96689,
+    "val_pixels": 1870
+  },
+  "candidates": [
+    {
+      "options": [
+        4,
+        1500
+      ],
+      "channels": 0.85037,
+      "lakes": 0.96207,
+      "val_pixels": 7190
+    },
+    {
+      "options": [
+        4,
+        3000
+      ],
+      "channels": 0.85037,
+      "lakes": 0.96637,
+      "val_pixels": 1870
+    },
+    {
+      "options": [
+        4.5,
+        1500
+      ],
+      "channels": 0.84809,
+      "lakes": 0.9591,
+      "val_pixels": 7500
+    },
+    {
+      "options": [
+        4.5,
+        3000
+      ],
+      "channels": 0.85035,
+      "lakes": 0.96163,
+      "val_pixels": 1870
+    },
+    {
+      "options": [
+        5,
+        1500
+      ],
+      "channels": 0.83616,
+      "lakes": 0.95554,
+      "val_pixels": 19214
+    },
+    {
+      "options": [
+        5,
+        3000
+      ],
+      "channels": 0.85054,
+      "lakes": 0.96081,
+      "val_pixels": 1870
+    }
+  ],
+  "selected": {
+    "options": [
+      4,
+      3000
+    ],
+    "channels": 0.85037,
+    "lakes": 0.96637,
+    "val_pixels": 1870
+  },
+  "hashes": {
+    "channel_probe.py": "a6e9d6562d9a833c83539216b9e2a39409fa4b2237c4306e08b60e7d77a4f88f",
+    "segmentation/channels.py": "866b772b9ab11dd790151e67e231fe854dc19cf6a4e81e92b9e87ea63086dc93"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "review_date_local": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "paper": {
+    "sha256": "951b74b017aac0a350b6ab200b177ff9a72198a3f25155e07a392c6a1bdbb650",
+    "pages": 6,
+    "body_pages": 5,
+    "reference_pages": [
+      6
+    ],
+    "all_pages_visually_reviewed": true,
+    "unresolved_references": false,
+    "format": "Official CVPR2027-v1 two-column"
+  },
+  "presentation": {
+    "sha256": "e4b654f750c254547de5257fbfee5eef7c49ff32f54490aab540eabba3a25ad1",
+    "slides": 12,
+    "speaker_notes_seconds": [
+      20,
+      45,
+      45,
+      45,
+      50,
+      55,
+      45,
+      65,
+      55,
+      55,
+      65,
+      55
+    ],
+    "total_seconds": 600,
+    "all_slides_visually_reviewed": true,
+    "application": "Microsoft PowerPoint",
+    "version": "16.0",
+    "native_chart_slides": [
+      3,
+      9,
+      10
+    ],
+    "native_table_slides": [
+      7,
+      8,
+      12
+    ],
+    "shared_layout_and_chart_edit_verified_in_private_copy": true,
+    "embedded_data": "OOXML and embedded workbook consistency checks",
+    "excel_ui_edit_not_tested": true
+  },
+  "selected_checkpoint_smoke": {
+    "checkpoint_sha256": "362bb69c0208e34693ac71215fb31c7eed46dd98faf06f34ca03e7f3a0713dc4",
+    "full_checkpoint_sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+    "input": "validation sample 512-1/0000000004-1",
+    "device": "cpu",
+    "model_tensor_equality_verified_by_export": true,
+    "original_resolution_preserved": [
+      512,
+      512
+    ],
+    "classes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "csv_rows": 4,
+    "rle_round_trip_verified": true,
+    "official_test_used": false
+  },
+  "tests": {
+    "command": "python -m pytest -q",
+    "result": "31 passed in 20.15s",
+    "passed": 31,
+    "failed": 0,
+    "run_date_local": "2026-12-11",
+    "timezone": "Asia/Shanghai",
+    "environment": "Local Windows / Anaconda Python 3.12; CPU tests",
+    "record_basis": "Observed test-process output in this chat",
+    "test_source_sha256": {
+      "tests/test_bootstrap.py": "61176ddc1aebd91f2143d77ec3b20ac31d3f7373e2b7eb55ec8c4fe3cb669a46",
+      "tests/test_core.py": "a52498cfaa45ca6f853bad37233826017617b69d11f0b6f2746349cb961c0295",
+      "tests/test_data.py": "f01adc0ff884a9e5cb1e8eacbddfec871f827bd7632140871296be50e2a5022a",
+      "tests/test_diagnostics.py": "3b6fee2b7b580158244d0da5ff8581b637ee0154f31a541ea4473efb3b839823",
+      "tests/test_metadata.py": "e18349c2a52ee00290c2fc93c991ce3b928e81dcb34e5588785a0c45239c1abb",
+      "tests/test_submission.py": "4c57c4b0a96673c119877f50a39bafb557d5e5860df38dd259aebfdb8db3a491"
+    }
+  },
+  "server_backup_and_shutdown_verified": true
+}

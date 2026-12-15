@@ -1,0 +1,38 @@
+[
+  {
+    "version": 3,
+    "ref": 59871311,
+    "file": "roof_v3.csv",
+    "public_score": "0.54830",
+    "private_score": "0.58242",
+    "sha256": "f3cd53056034b701d95f0490caa72c0a07ab5d3c666a974249dc4f92c7f21197",
+    "status": "COMPLETE"
+  },
+  {
+    "version": 4,
+    "ref": 59872215,
+    "file": "canopy_v4.csv",
+    "public_score": "0.56675",
+    "private_score": "0.59927",
+    "sha256": "ff0687603eba7e21e49af10d1b27316b0126245b35346b0b2d7286cd5eaf5213",
+    "status": "COMPLETE"
+  },
+  {
+    "version": 5,
+    "ref": 59872980,
+    "file": "hydro_v5.csv",
+    "public_score": "0.58970",
+    "private_score": "0.60903",
+    "sha256": "5842d7804bd8af496c2e654ac9d85b275a3adde18e157a8bed009874db517ef0",
+    "status": "COMPLETE"
+  },
+  {
+    "version": 6,
+    "ref": 59873820,
+    "file": "edges_v6.csv",
+    "public_score": "0.60643",
+    "private_score": "0.60868",
+    "sha256": "13b1377ec3c9bb776608e7dfa6d65db3f91cb9a29ddfbc3017ed88d4e12b3120",
+    "status": "COMPLETE"
+  }
+]

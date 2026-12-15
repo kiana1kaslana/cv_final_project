@@ -1,0 +1,232 @@
+{
+  "split": "dev",
+  "parity": 0,
+  "baseline": {
+    "gate": "baseline",
+    "stress_dice": 0.21098,
+    "VAL_predicted_pixels": 32552,
+    "VAL_total_pixels": 20372287,
+    "VAL_rate": 0.0015978569318211549,
+    "counts": [
+      229857,
+      237317,
+      1941670
+    ]
+  },
+  "winner": {
+    "gate": [
+      3,
+      4000,
+      true
+    ],
+    "stress_dice": 0.96689,
+    "VAL_predicted_pixels": 1870,
+    "VAL_total_pixels": 20372287,
+    "VAL_rate": 9.179136343406118e-05,
+    "counts": [
+      1836477,
+      1857069,
+      1941670
+    ]
+  },
+  "candidates": [
+    {
+      "gate": [
+        3,
+        1400,
+        false
+      ],
+      "stress_dice": 0.8418,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1457026,
+        1520030,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        3,
+        1400,
+        true
+      ],
+      "stress_dice": 0.95875,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1846049,
+        1909265,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        3,
+        4000,
+        false
+      ],
+      "stress_dice": 0.84907,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1447454,
+        1467834,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        3,
+        4000,
+        true
+      ],
+      "stress_dice": 0.96689,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1836477,
+        1857069,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        4,
+        1400,
+        false
+      ],
+      "stress_dice": 0.83739,
+      "VAL_predicted_pixels": 6921,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 0.0003397262172872393,
+      "counts": [
+        1460617,
+        1546812,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        4,
+        1400,
+        true
+      ],
+      "stress_dice": 0.95426,
+      "VAL_predicted_pixels": 6921,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 0.0003397262172872393,
+      "counts": [
+        1850815,
+        1937368,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        4,
+        4000,
+        false
+      ],
+      "stress_dice": 0.84835,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1457617,
+        1494675,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        4,
+        4000,
+        true
+      ],
+      "stress_dice": 0.9657,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1847815,
+        1885231,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        5,
+        1400,
+        false
+      ],
+      "stress_dice": 0.82926,
+      "VAL_predicted_pixels": 14195,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 0.0006967798951585554,
+      "counts": [
+        1464109,
+        1589431,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        5,
+        1400,
+        true
+      ],
+      "stress_dice": 0.94594,
+      "VAL_predicted_pixels": 14195,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 0.0006967798951585554,
+      "counts": [
+        1855464,
+        1981338,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        5,
+        4000,
+        false
+      ],
+      "stress_dice": 0.84549,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1461045,
+        1514439,
+        1941670
+      ]
+    },
+    {
+      "gate": [
+        5,
+        4000,
+        true
+      ],
+      "stress_dice": 0.96278,
+      "VAL_predicted_pixels": 1870,
+      "VAL_total_pixels": 20372287,
+      "VAL_rate": 9.179136343406118e-05,
+      "counts": [
+        1852400,
+        1906346,
+        1941670
+      ]
+    }
+  ],
+  "caveat": "VAL has no reliable positive water labels. Its total predicted area is only a false-alarm proxy. Stress labels are synthetic.",
+  "hashes": {
+    "v5_water_probe.py": "217dbfdd5d9a17a746cb7c832c922751cba1f077c10ebdc6765695f40bbaa008",
+    "choose_hydro.py": "a7334410287df5d8480ec4b0afff7d6feeb00b67c81fe07d12686127251dca2d",
+    "segmentation/hydro.py": "ae6601afaaebc8bb9ccb7e1b1854905cfc5d8042215ce96f3242086a7de7dca6"
+  }
+}

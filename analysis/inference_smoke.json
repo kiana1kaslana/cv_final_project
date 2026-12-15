@@ -1,0 +1,27 @@
+{
+  "images": 2,
+  "rows": 8,
+  "round_trip_verified": true,
+  "sample_ids_verified": false,
+  "image_shapes": {
+    "validation_crop_500": [
+      500,
+      500
+    ],
+    "validation_resized_650x610": [
+      610,
+      650
+    ]
+  },
+  "submitted_to_kaggle": false,
+  "source": "https://www.kaggle.com/competitions/ground-cover-segmentation-challenge-by-duality-ai-lunate-ai/overview",
+  "purpose": "Validation-derived input-shape and RLE integration check; no official test images or scores",
+  "checkpoint": "runs/full_baseline/best.pt",
+  "source_validation_image": "data\\syntheworld\\val\\part-000\\images\\512-1\\0000000004-1.png",
+  "tiling": {
+    "tile": 512,
+    "overlap": 128,
+    "device": "cpu",
+    "flip": false
+  }
+}

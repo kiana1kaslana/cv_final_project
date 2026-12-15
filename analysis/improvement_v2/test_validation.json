@@ -1,0 +1,7 @@
+{
+  "command": "python -m pytest -q",
+  "passed": true,
+  "tests": 41,
+  "seconds": 16.02,
+  "date": "2026-12-12"
+}

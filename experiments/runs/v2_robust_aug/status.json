@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "completed_epochs": 12,
+  "planned_epochs": 12,
+  "best_score": 0.9622612127932295,
+  "clean_macro_dice": 0.9694708661480153,
+  "stress_macro_dice": 0.9550515594384437,
+  "selection_score": 0.9622612127932295
+}

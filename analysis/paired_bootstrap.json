@@ -1,0 +1,53 @@
+{
+  "draws": 2000,
+  "seed": 2027,
+  "resampling_unit": "validation image",
+  "paired": true,
+  "samples": 6020,
+  "metric": "global-pixel macro Dice",
+  "observed_scores": {
+    "baseline": 0.9706952815181329,
+    "context": 0.9709238824495425,
+    "boundary": 0.9714174928673618,
+    "combined": 0.9714965364675148
+  },
+  "comparisons": {
+    "baseline": {
+      "difference_from_baseline_pp": 0.0,
+      "percentile_95_interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "context": {
+      "difference_from_baseline_pp": 0.022860093140963933,
+      "percentile_95_interval_pp": [
+        0.009704308452308241,
+        0.04399096147968234
+      ]
+    },
+    "boundary": {
+      "difference_from_baseline_pp": 0.07222113492288962,
+      "percentile_95_interval_pp": [
+        0.06027865034903074,
+        0.09231481838324812
+      ]
+    },
+    "combined": {
+      "difference_from_baseline_pp": 0.08012549493818799,
+      "percentile_95_interval_pp": [
+        0.06907869865916766,
+        0.09969382968133626
+      ]
+    }
+  },
+  "interpretation": "Conditional descriptive intervals for these fixed checkpoints. They do not account for training-seed or checkpoint-selection uncertainty, correlation between related scenes, or transfer to a different domain.",
+  "checkpoint_sha256": {
+    "baseline": "2c72259eb3d721cfd08cd0eeab4219301b115d98880d45e2eeaa7769f179eeaa",
+    "context": "66c20c85dd7103241387d79a0d2c9353e574c321332f17633fccf8b2b3c61df2",
+    "boundary": "7e230276571462315e1c77e75eb77c07ad7a5ac31d536360ad27359d413f055b",
+    "combined": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7"
+  },
+  "source_sha256": "ecc2db985dd57eff3a014114f751a87355a16ccb14eafacce58ebaeb9caf857a",
+  "official_kaggle_score": false
+}

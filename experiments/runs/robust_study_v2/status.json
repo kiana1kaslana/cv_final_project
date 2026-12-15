@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "selected": {
+    "variant": "robust_aug",
+    "best_selection_score": 0.9622612127932295,
+    "selected_finetuning_epoch": 12,
+    "checkpoint": "runs/v2_robust_aug/best.pt",
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+  },
+  "completed_unix": 1797010739.5300426,
+  "next_step": "back up selected model, compare full validation and perform frozen official inference"
+}

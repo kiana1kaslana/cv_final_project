@@ -1,0 +1,13 @@
+# Core versions observed in the completed full-baseline training environment.
+# Python 3.12.8; install the CUDA 12.4 torch wheel using the README command first.
+# Full transitive package records are in runs/full_*/pip_freeze.txt.
+torch==2.6.0
+numpy==1.26.4
+Pillow==11.1.0
+PyYAML==6.0.2
+matplotlib==3.11.2
+huggingface-hub==0.36.2
+hf-xet==1.8.2
+pytest==8.3.4
+requests==2.32.3
+scipy==1.15.1

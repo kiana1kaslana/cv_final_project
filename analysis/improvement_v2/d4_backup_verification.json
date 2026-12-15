@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "archive": {
+    "path": "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2.zip",
+    "bytes": 63384444,
+    "sha256": "bac8aef5bafecfce85c9b1eafa2134711f55d569354866d8c7337fb5de905c5e"
+  },
+  "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17",
+  "selected": "d4"
+}

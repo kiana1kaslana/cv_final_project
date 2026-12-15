@@ -1,0 +1,12 @@
+["/home/ubuntu/ground_cover_project_20261210/.venv/bin/python", "evaluate_tta.py", "--data-root", "/data/ground_cover/syntheworld", "--checkpoint", "runs/v2_robust_aug/best.pt", "--plan", "analysis/improvement_v2/tta_plan.json", "--output", "/home/ubuntu/ground_cover_project_20261210/runs/tta_study_v2"]
+{"mode": "clean", "identity": 0.9694714225283823, "d4": 0.9714296494736694}
+{"mode": "grayscale", "identity": 0.9471065224603391, "d4": 0.9526699377064196}
+{"mode": "low_contrast", "identity": 0.9609195490144483, "d4": 0.9644300209854939}
+{"mode": "dark", "identity": 0.9602664498770024, "d4": 0.9629323601126155}
+{"mode": "low_resolution", "identity": 0.9519157726784706, "d4": 0.9550974723451244}
+{"identity": {"clean_macro_dice": 0.9694714225283823, "stress_macro_dice": 0.955052073507565, "selection_score": 0.9622617480179736}, "d4": {"clean_macro_dice": 0.9714296494736694, "stress_macro_dice": 0.9587824477874134, "selection_score": 0.9651060486305414}}
+["/home/ubuntu/ground_cover_project_20261210/.venv/bin/python", "predict_d4.py", "--checkpoint", "runs/v2_robust_aug/best.pt", "--input", "/home/ubuntu/ground_cover_project_20261210/official_runs/official_test/inputs", "--output", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/predictions", "--tile", "512", "--overlap", "128", "--device", "cuda"]
+["/home/ubuntu/ground_cover_project_20261210/.venv/bin/python", "submission_reference.py", "--predictions", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/predictions", "--output", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/robust_d4_v2.csv", "--order", "C"]
+{"images": 946, "rows": 3784, "order": "C", "empty_class_rows": 573, "empty_class_encoding": "one ASCII space", "round_trip_verified": true, "csv_sha256": "c1e8d802dc6e3546ba28c4e1a07307bf9d93ab52cd873052b9db3798d332c28f", "submitted_to_kaggle": false}
+["/home/ubuntu/ground_cover_project_20261210/.venv/bin/python", "audit_official_predictions.py", "--images", "/home/ubuntu/ground_cover_project_20261210/official_runs/official_test/inputs", "--predictions", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/predictions", "--csv", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/robust_d4_v2.csv", "--plan", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/frozen_plan.json", "--output", "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_d4_v2/audit.json"]
+Audit passed: 946 original-resolution images, 3784 rows

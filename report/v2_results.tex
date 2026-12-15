@@ -1,0 +1,61 @@
+\begin{table}[t]\centering\small
+
+\begin{tabular}{lrrrr}\toprule
+
+Method & Epoch & Clean & Stress & Score \\ \midrule
+
+Original & 0 & 97.19 & 88.58 & 92.89 \\
+
+Appearance & 12 & 96.95 & 95.51 & 96.23 \\
+
+Appearance + MS & 12 & 96.89 & 95.43 & 96.16 \\
+
+\bottomrule\end{tabular}
+
+\caption{Source-validation robustness, in percent, on the same 384 fixed images. Stress averages four deterministic perturbations. Epoch counts additional training after the original epoch-39 checkpoint. MS denotes MixStyle.}
+
+\label{tab:robust}\end{table}
+
+The original checkpoint has clean Dice 97.19\% but grayscale Dice 68.04\%. The source selection rule chooses appearance augmentation at additional epoch 12, with clean Dice 96.95\% and mean stressed Dice 95.51\%. A separate evaluation on all 6,020 clean source-validation images gives Dice 96.90\% and mIoU 94.03\%. These perturbations remain synthetic-source tests and do not estimate real-image accuracy.
+
+\begin{figure}[t]\centering
+
+\includegraphics[width=\linewidth]{../analysis/improvement_v2/robustness_comparison.pdf}
+
+\caption{A fixed source perturbation suite exposes appearance sensitivity that the clean score hides. All points use the same held-out source images; no target images supply style statistics.}
+
+\end{figure}
+
+\subsection{Official Evaluation and Encoding Diagnosis}
+
+The official Evaluation prose~\cite{kaggle_ground_cover} specifies column-major (F-order) RLE, while the downloaded reference script uses \texttt{mask.flatten()}, which defaults to row-major (C-order). A published second-place implementation~\cite{piyakks_reference} also uses C-order. We record this conflict and perform one controlled reserialization of all 946 frozen baseline masks, without changing class IDs, pixel labels, thresholds, or model weights. Public Dice changes from 0.24786 to 0.42751, and private Dice from 0.24979 to 0.43810. This is a serialization correction, not a learning gain. Subsequent evaluation follows the reference implementation, using C-order and a single ASCII space for an absent class. The unresolved prose conflict remains documented.
+
+\begin{table}[t]\centering\small
+
+\begin{tabular}{lrr}\toprule
+
+Submission & Public & Private \\ \midrule
+
+Original, prose F-order & 0.24786 & 0.24979 \\
+
+Identical masks, reference C-order & 0.42751 & 0.43810 \\
+
+Source-selected robust model, C-order & 0.46405 & 0.49317 \\
+
+Same robust model + D4, C-order & 0.51390 & 0.53034 \\
+
+\bottomrule\end{tabular}
+
+\caption{Official late-submission results. The first two rows isolate encoding. Rows two and three compare training at fixed inference settings. Row four changes only the inference rule.}
+
+\label{tab:official}\end{table}
+
+With the encoding held fixed, the source-selected robust model changes public Dice by +0.03654 and private Dice by +0.05507. Inference remains FP32 with 512-pixel tiles, 128-pixel overlap, probability averaging and no test-time augmentation. Input coverage, original dimensions, valid classes, and exact RLE reconstruction are audited for every image. Hidden labels and per-class official scores are unavailable.
+
+The follow-up was motivated by the initial low official result. All optimization uses only the designated training split, and all epoch/variant selection uses the fixed source-validation rule established before the new runs. We do not use target pseudo-labels, target style-statistics transfer, or leaderboard threshold search. Because this is an iterative project after an initial test result, we do not present the follow-up as an untouched, single-shot benchmark or a controlled comparison against published pretrained solutions.
+
+\subsection{Fixed Rotation--Reflection Inference}
+
+After the robustness-model score was observed, we preregistered one fixed inference candidate: the eight rotations and reflections of the square (D4). We invert each spatial transform and average class probabilities before argmax. No scales, thresholds, or additional weights are searched. The same 384 source-validation images and five views compare identity and D4 in FP32 with TF32 disabled. The paired source selection score increases from 0.96226 to 0.96511; clean Dice changes from 0.96947 to 0.97143. The fixed source rule selects d4. This is an inference change, not further training.
+
+The frozen D4 candidate scores public Dice 0.51390 and private Dice 0.53034, compared with 0.46405/0.49317 for identity inference on the same checkpoint. Both use C-order RLE and identical original-resolution tiling. D4 requires eight model evaluations per tile. The official input list, source hashes, masks and CSV are audited and supplied. This comparison was also conducted after earlier official feedback; source selection prevents direct leaderboard ranking of the candidate but does not erase that chronology.

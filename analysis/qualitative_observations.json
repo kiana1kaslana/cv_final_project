@@ -1,0 +1,14 @@
+{
+  "variant": "combined",
+  "worst_macro_dice_id": "512-2/0000023210-1",
+  "presentation_failure_observation_zh": "红色错误主要沿树冠与其他地面的交界分布，预测把细碎树冠边缘平滑为较连续区域。该图真值没有水体，但模型误报了31个水体像素，使水体Dice为0并计入逐图宏平均，因此该图macro Dice只有70.94%，像素准确率仍为94.27%。这也说明逐图最低Dice和整体最差像素表现不是同一件事。",
+  "false_positive_water_pixels": 31,
+  "confusion_source": "runs/full_combined/diagnostics/confusions.npz",
+  "confusion_index": 2654,
+  "reviewed_images": [
+    "docs/figures/full_qualitative.png",
+    "runs/full_combined/diagnostics/worst_macro_dice.png",
+    "runs/full_combined/diagnostics/worst_pixel_accuracy.png"
+  ],
+  "official_test_images_used": false
+}

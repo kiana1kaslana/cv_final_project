@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "path": "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_v2_predictions.zip",
+      "bytes": 113675839,
+      "sha256": "3082b2a52258e178f3391f3222b0bd8a04d92931f745a540e3e7219ee730f8b4",
+      "sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "/home/ubuntu/ground_cover_project_20261210/official_runs/robust_v2_training.zip",
+      "bytes": 468793681,
+      "sha256": "1b2b4945705d881aa47c0e575a4f63e02c01dc72872376d1b72522acbc2933db",
+      "sha256_verified": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "selected": {
+    "variant": "robust_aug",
+    "best_selection_score": 0.9622612127932295,
+    "selected_finetuning_epoch": 12,
+    "checkpoint": "runs/v2_robust_aug/best.pt",
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+  }
+}

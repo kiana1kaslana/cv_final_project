@@ -1,0 +1,27 @@
+{
+  "candidates": [
+    {
+      "variant": "robust_aug",
+      "best_selection_score": 0.9622612127932295,
+      "selected_finetuning_epoch": 12,
+      "checkpoint": "runs/v2_robust_aug/best.pt",
+      "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+    },
+    {
+      "variant": "robust_mixstyle",
+      "best_selection_score": 0.9616315406050786,
+      "selected_finetuning_epoch": 12,
+      "checkpoint": "runs/v2_robust_mixstyle/best.pt",
+      "checkpoint_sha256": "45229135861784b6c5eed9cd2866e1a3db7e75d5113876d2ac922694db82ba36"
+    }
+  ],
+  "selected": {
+    "variant": "robust_aug",
+    "best_selection_score": 0.9622612127932295,
+    "selected_finetuning_epoch": 12,
+    "checkpoint": "runs/v2_robust_aug/best.pt",
+    "checkpoint_sha256": "5dbd8f13bc46114f9450603fb17a856625b7413cd33b31b88c4c0d0a9a004c17"
+  },
+  "basis": "fixed source-only clean/corruption validation; no official scores used",
+  "official_test_access_not_used_for_training_or_selection": true
+}

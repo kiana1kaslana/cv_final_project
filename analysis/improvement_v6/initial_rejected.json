@@ -1,0 +1,104 @@
+{
+  "baseline": {
+    "options": "baseline",
+    "channels": 0.7327,
+    "lakes": 0.96689,
+    "val_pixels": 1870
+  },
+  "candidates": [
+    {
+      "options": [
+        3,
+        250
+      ],
+      "channels": 0.65783,
+      "lakes": 0.93135,
+      "val_pixels": 4911
+    },
+    {
+      "options": [
+        3,
+        800
+      ],
+      "channels": 0.68796,
+      "lakes": 0.94799,
+      "val_pixels": 1870
+    },
+    {
+      "options": [
+        3,
+        1500
+      ],
+      "channels": 0.70522,
+      "lakes": 0.95586,
+      "val_pixels": 1870
+    },
+    {
+      "options": [
+        4.5,
+        250
+      ],
+      "channels": 0.75525,
+      "lakes": 0.89886,
+      "val_pixels": 66575
+    },
+    {
+      "options": [
+        4.5,
+        800
+      ],
+      "channels": 0.79491,
+      "lakes": 0.92522,
+      "val_pixels": 44999
+    },
+    {
+      "options": [
+        4.5,
+        1500
+      ],
+      "channels": 0.81954,
+      "lakes": 0.93811,
+      "val_pixels": 9057
+    },
+    {
+      "options": [
+        6,
+        250
+      ],
+      "channels": 0.68663,
+      "lakes": 0.84494,
+      "val_pixels": 98667
+    },
+    {
+      "options": [
+        6,
+        800
+      ],
+      "channels": 0.74365,
+      "lakes": 0.87734,
+      "val_pixels": 67329
+    },
+    {
+      "options": [
+        6,
+        1500
+      ],
+      "channels": 0.78244,
+      "lakes": 0.89862,
+      "val_pixels": 51030
+    }
+  ],
+  "selected": {
+    "options": [
+      3,
+      1500
+    ],
+    "channels": 0.70522,
+    "lakes": 0.95586,
+    "val_pixels": 1870
+  },
+  "hashes": {
+    "channel_probe.py": "8428861babd639a319892591ad6b32d8beef7a64a8978d7ad5d4a29cdc214272",
+    "segmentation/channels.py": "7675baba3bd0687cd25028c6b4f6e22ce65aea0f2e59e4e50a0eb393675ba790"
+  }
+}

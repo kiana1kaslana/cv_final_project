@@ -1,0 +1,18 @@
+{
+  "purpose": "Single controlled transport-format diagnostic, separate from model selection",
+  "baseline_checkpoint_sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+  "frozen_prediction_archive_sha256": "58bc2889e7e466441f544e3c70ba3b8762a27e2ff350aa7951245b85817d955a",
+  "existing_order": "F",
+  "diagnostic_order": "C",
+  "evidence": [
+    "Official downloaded archive/test_segmentation.py uses mask.flatten() with default C order",
+    "Second-place published code uses the same C-order encoder, repository commit ac4ae90e70c8a2905767a4fbf85617ee3950ee03"
+  ],
+  "counterevidence": "Evaluation prose explicitly says Fortran order",
+  "source_url": "https://github.com/piyakks/Ground_Cover_Segmentation/blob/ac4ae90e70c8a2905767a4fbf85617ee3950ee03/test_segmentation_other_decoder_v3.py",
+  "changes_allowed": "RLE serialization order only; no pixel, class, model, threshold, resizing or postprocessing changes",
+  "interpretation": "Any difference is a format effect, not training gain; hidden scorer convention still needs authoritative confirmation",
+  "class_mapping_search_allowed": false,
+  "model_selection_from_this_diagnostic": false,
+  "diagnostic_C_score_observed_when_recorded": false
+}

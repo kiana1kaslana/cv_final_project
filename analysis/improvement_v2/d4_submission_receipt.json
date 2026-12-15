@@ -1,0 +1,11 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-11T17:58:31.130276+00:00",
+  "action": "submitted",
+  "file": "robust_d4_v2.csv",
+  "sha256": "c1e8d802dc6e3546ba28c4e1a07307bf9d93ab52cd873052b9db3798d332c28f",
+  "bytes": 84175093,
+  "description": "Same source-trained robust U-Net checkpoint as prior 0.46405/0.49317 result. One fixed D4 inference candidate (8 rotations/reflections, inverse-transform probability average) selected by paired clean/stressed source validation: 0.96226175 to 0.96510605. No additional training, external weights, target pseudo-labels, scale or threshold search. FP32, TF32 disabled, tile 512/overlap 128, C-order RLE. Iterative follow-up after earlier official feedback.",
+  "message": "Successfully submitted to Ground Cover Segmentation Challenge, by Duality AI+Lunate AI",
+  "ref": 59713235
+}

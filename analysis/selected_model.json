@@ -1,0 +1,30 @@
+{
+  "variant": "combined",
+  "selection_rule": "highest full-validation macro Dice",
+  "checkpoint": "runs/full_combined/best.pt",
+  "metrics": {
+    "variant": "combined",
+    "parameters": 10472197,
+    "epochs": 40,
+    "training_samples": 24080,
+    "validation_samples": 6020,
+    "best_epoch": 39,
+    "macro_dice": 0.9714965364675148,
+    "resolution": 512,
+    "seed": 42,
+    "miou": 0.9450364932280078,
+    "pixel_accuracy": 0.9643640664915945,
+    "boundary_f1": 0.9594164809707869,
+    "training_validation_seconds": 24426.147641747026,
+    "other_dice": 0.959355991918183,
+    "other_iou": 0.9218868166901095,
+    "buildings_dice": 0.9833805604065563,
+    "buildings_iou": 0.9673045016725433,
+    "water_dice": 0.9905928178162975,
+    "water_iou": 0.9813609763240411,
+    "trees_dice": 0.9526567757290223,
+    "trees_iou": 0.9095936782253368
+  },
+  "checkpoint_sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+  "test_data_used_for_selection": false
+}

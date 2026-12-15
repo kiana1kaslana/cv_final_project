@@ -1,0 +1,35 @@
+{
+  "seed": 20261211,
+  "epochs": 12,
+  "size": 512,
+  "batch_size": 4,
+  "workers": 6,
+  "lr": 5e-05,
+  "weight_decay": 0.01,
+  "warmup_epochs": 3,
+  "boundary_weight": 0.2,
+  "max_train": null,
+  "max_val": null,
+  "model": {
+    "pretrained": false,
+    "width": 32,
+    "context": true,
+    "boundary": true
+  },
+  "robustness": {
+    "variant": "robust_mixstyle",
+    "validation_samples": 384,
+    "modes": [
+      "clean",
+      "grayscale",
+      "low_contrast",
+      "dark",
+      "low_resolution"
+    ],
+    "selection_rule": "0.5 clean Dice + 0.5 mean stressed Dice",
+    "clean_regression_limit": 0.015,
+    "initial_checkpoint_sha256": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+    "weights_origin": "continued from our own scratch-trained checkpoint; no external pretrained weights",
+    "source_only": true
+  }
+}

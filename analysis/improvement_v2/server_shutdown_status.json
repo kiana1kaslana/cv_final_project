@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-11T18:07:30.771790+00:00",
+  "server": "ecs-haxwxsin",
+  "all_computations_complete": true,
+  "required_local_backups_verified": true,
+  "guest_shutdown_command_issued": true,
+  "command": "sync && sudo -n shutdown -h now",
+  "ssh_exit_status": -1,
+  "observation": "SSH channel closed without an exit status after shutdown was issued; guest poweroff is not independently verified.",
+  "cloud_stopped_verified": false,
+  "pending": "Cloud console verification/stop requires the pending narrowly scoped user permission, or manual user action."
+}

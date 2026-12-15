@@ -1,0 +1,23 @@
+{
+  "recorded_date_local": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "checkpoint": "runs/full_combined/best.pt",
+  "selected_variant": "combined",
+  "selected_epoch": 39,
+  "selection_basis": "highest full synthetic-validation macro Dice, fixed before official test download",
+  "inference": {
+    "tile": 512,
+    "overlap": 128,
+    "flip": false,
+    "precision": "FP32",
+    "original_image_size_preserved": true
+  },
+  "no_test_training_or_pseudolabels": true,
+  "no_model_or_parameter_selection_from_test_scores": true,
+  "source_sha256": {
+    "runs/full_combined/best.pt": "94189c9263f667329ffca4d5be2a3b92d3ca770a45904b5c8dbb3e7fb8f7acd7",
+    "predict.py": "4ebfd5ecd5f08400c1d9d11e88702eaae6e70b66c5dcb0aa52ad0dda09510a1b",
+    "submission.py": "ce03c93d566537e81825a4b3f698f8cce30a0f853790aa540f4bf9cab3489012"
+  },
+  "official_data_downloaded_at_plan_recording": false
+}

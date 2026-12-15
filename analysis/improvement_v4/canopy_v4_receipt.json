@@ -1,0 +1,11 @@
+{
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "queried_utc": "2026-12-14T14:29:36.379261+00:00",
+  "action": "submitted",
+  "file": "canopy_v4.csv",
+  "sha256": "ff0687603eba7e21e49af10d1b27316b0126245b35346b0b2d7286cd5eaf5213",
+  "bytes": 45139938,
+  "description": "Same scratch U-Net / D4 / multi-scale roof filter as prior 0.54830 public submission. Frozen canopy rule combines network evidence with local color and texture. Selected using sparse approximate visual checks on separate VAL only, with disjoint development and check images. No training on VAL or test, no target pseudo-labels, no external weights. Iterative late evaluation, C-order RLE.",
+  "message": "Successfully submitted to Ground Cover Segmentation Challenge, by Duality AI+Lunate AI",
+  "ref": 59872215
+}
